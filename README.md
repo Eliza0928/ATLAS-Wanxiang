@@ -5,7 +5,8 @@
 <p align="center">单人 3D 空间探索　·　Windows x64　·　Godot 4.7.2　·　v1.0.2</p>
 
 <p align="center">
-  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Windows-x64.zip"><strong>下载 Windows 试玩版</strong></a>　·
+  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Lite-Windows-x64.zip"><strong>下载轻量试玩版 · 166 MB</strong></a>　·
+  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Windows-x64.zip">原画质版 · 429 MB</a>　·
   <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Project.zip">下载 Godot 工程</a>　·
   <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/tag/v1.0.2">版本说明</a>　·
   <a href="Play.txt">操作指南</a>
@@ -59,7 +60,9 @@
 
 ## 开始试玩
 
-1. [下载 Windows x64 试玩包](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Windows-x64.zip)，完整解压。双击 `ATLAS.exe`，保留同目录的 `ATLAS.pck`。
+推荐首次体验下载 **[Windows 轻量试玩版 · 166 MB](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Lite-Windows-x64.zip)**。深海、轨道和花园都能玩。轻量版降低了部分贴图与模型的细节，下载量比原包少 61%。若要拍摄近景或录制宣传片，可选[原画质版 · 429 MB](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Windows-x64.zip)。
+
+1. 在 Windows 64 位电脑上完整解压 ZIP，双击 `ATLAS.exe`。请把 `ATLAS.pck` 留在同一文件夹。无需登录，也不用安装 Godot。
 2. 用 **WASD** 移动、鼠标环顾、**F** 交互、**V** 切换视角。按 **F1** 重新查看操作提示，按 **Esc** 暂停。
 3. 本版沿用参赛版存档。若要单独保留原进度，请先备份 `%APPDATA%\Godot\app_userdata\Atlas Glitch`。
 
@@ -89,6 +92,19 @@ python Tools/Utilities/release_pack.py --template "windows_release_x86_64.exe"
 ```
 
 最后一条命令使用 Godot 4.7.2 官方导出模板，输出至 `Build/ATLAS-v1.0.2`。新增资源类型时请同步检查打包范围。测试使用独立临时存档。省略 `--display` 会跳过需要鼠标捕获的图形测试。
+
+</details>
+
+<details>
+<summary><strong>制作轻量试玩包</strong></summary>
+
+[轻量版打包工具](Tools/Utilities/lite_pack.py) 读取 v1.0.2 原画质 Windows 试玩包，在临时目录内处理资源。请准备 Python 3.11 或以上版本、`zstandard==0.26.0` 和 Godot 4.7.2 console 版。将原画质 ZIP 放在 `Build/` 下，输出目录若有同名文件请另选目录。
+
+```powershell
+python Tools/Utilities/lite_pack.py --source "Build/ATLAS-v1.0.2-Windows-x64.zip" --godot "Godot_v4.7.2-stable_win64_console.exe" --output "Build"
+```
+
+脚本保留 Windows 程序、游戏逻辑和原始素材，调整副本中的 3D 资源。引擎生成的内部资源标识和文件时间可能不同。发行包校验值用于核对下载的文件。
 
 </details>
 
