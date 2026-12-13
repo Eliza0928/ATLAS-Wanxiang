@@ -1,5 +1,7 @@
 Godot Engine https://godotengine.org/license/
 
+ATLAS Residents: the return lamp and scallop cup use the team's pre-generated V2Fun assets.
+
 Retro Kitchen Appliance Pack — Osian3D (OsianOHM)
 https://sketchfab.com/3d-models/retro-kitchen-appliance-pack-2f8c2ba305e44b06afdfdd5abcefef28
 Creative Commons Attribution 4.0 International

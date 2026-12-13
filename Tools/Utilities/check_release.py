@@ -10,6 +10,14 @@ import tempfile
 GAME = Path(__file__).resolve().parents[2] / "Godot Project/atlas-glitch"
 
 
+def temporary_profile():
+    # D3D12 shader-cache paths can exceed MAX_PATH, including during cleanup.
+    parent = os.path.abspath(tempfile.gettempdir())
+    if os.name == "nt" and not parent.startswith("\\\\"):
+        parent = "\\\\?\\" + parent
+    return tempfile.TemporaryDirectory(prefix="AtlasChecks-", dir=parent)
+
+
 def check(file):
     name = file.stem.removeprefix("check_")
     graphical = name == "orbit_cleanup"
@@ -18,7 +26,9 @@ def check(file):
     args += ["--script", "res://tests/" + file.name]
     if graphical:
         args += ["--", "--small-window"]
-    with tempfile.TemporaryDirectory(prefix="AtlasChecks-") as folder:
+    with temporary_profile() as folder:
+        if os.name == "nt" and not folder.startswith("\\\\?\\UNC\\"):
+            folder = folder.removeprefix("\\\\?\\")  # Godot uses normal drive paths.
         profile = dict(os.environ)
         for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "HOME"):
             profile[key] = folder
@@ -30,6 +40,8 @@ def check(file):
     problems = [line for line in lines if "ERROR:" in line or "WARNING:" in line or line.startswith("FAIL")]
     # Standalone GDScript assertions can print an error without a nonzero exit.
     completed = any("PASS" in line or "failures: 0" in line or '"success":true' in line for line in lines)
+    if name == "atlas_residents":
+        completed = any(line.startswith("ATLAS RESIDENTS ") and line.endswith("checks / 0 failures") for line in lines)
     ok = run.returncode == 0 and completed and not problems
     result = name if ok else name + f" (exit {run.returncode})\n" + "\n".join((problems or lines)[:6])
     return ok, result

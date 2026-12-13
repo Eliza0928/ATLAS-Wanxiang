@@ -4,6 +4,7 @@ Only handles the unencrypted v4 Windows pack shipped by ATLAS v1.0.0.
 import argparse
 import hashlib
 import mmap
+import re
 import shutil
 import struct
 import subprocess
@@ -103,17 +104,38 @@ def restore(setup, seven_zip):
         shutil.copyfile(Path(folder) / "Credits.txt", ROOT / "Credits.txt")
 
 
+def studio_files():
+    # Use the exact import outputs declared by Godot, never stale cache matches.
+    for model in ("abyss_return_lamp_v001", "abyss_scallop_cup_v001"):
+        files = sorted((GAME / "models").glob(model + "*.import"))
+        if len(files) != 3:
+            raise ValueError(f"Import {model} and its two textures with Godot 4.7.2 first")
+        for file in files:
+            text = file.read_text(encoding="utf-8")
+            paths = re.findall(r'^path(?:\.\w+)?="res://(\.godot/imported/[^"]+)"', text, re.M)
+            uid = re.search(r'^uid="(uid://\w+)"', text, re.M)
+            if not paths or not uid:
+                raise ValueError(f"Invalid Godot import file {file}")
+            yield file.relative_to(GAME).as_posix(), paths, uid[1]
+
+
 def game_files():
+    studio = list(studio_files())
     # Godot's runtime expects a class list, even with no class_name declarations.
     yield ".godot/global_script_class_cache.cfg", b"list=[]\n"
     with ASSETS.open("rb") as source, mmap.mmap(source.fileno(), 0, access=mmap.ACCESS_READ) as pack:
         for key, data in members(pack):
             if key == "release_ids.txt":
+                for sidecar, _, uid in studio:
+                    data += f"\n{uid} res://{sidecar.removesuffix('.import')}".encode()
                 for uid in sorted(GAME.glob("scripts/*.gd.uid")):
                     name = uid.with_suffix("").relative_to(GAME).as_posix()
                     data += f"\n{uid.read_text().strip()} res://{name}".encode()
             if not key.startswith(".godot/imported/icon.svg-"):
                 yield key, data
+    for sidecar, paths, _ in studio:
+        for path in [sidecar, *paths]:
+            yield path, (GAME / path).read_bytes()
     for pattern in ("project.godot", "scripts/*.gd", "shaders/*.gdshader", "scenes/*.tscn",
                     "icon.svg", "icon.svg.import", ".godot/imported/icon.svg-*.ctex",
                     "ui/journey_*_v002.png.import", ".godot/imported/journey_*_v002.png-*.ctex"):
@@ -122,7 +144,7 @@ def game_files():
 
 
 def build(template):
-    target = ROOT / "Build/ATLAS-v1.0.2"
+    target = ROOT / "Build/ATLAS-Residents"
     target.mkdir(parents=True, exist_ok=True)
     write_pack(target / "ATLAS.pck", game_files())
     shutil.copyfile(template, target / "ATLAS.exe")

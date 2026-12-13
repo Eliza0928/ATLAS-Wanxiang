@@ -173,6 +173,10 @@ func _ready():
 	_place(close_button,Vector2(1050,630),Vector2(145,43))
 	close_button.text = "T   收起"
 	close_button.pressed.connect(close)
+	var resident_hub := Button.new()
+	_place(resident_hub, Vector2(821,630), Vector2(216,43))
+	resident_hub.text = "O   造物与邻里"
+	resident_hub.pressed.connect(_open_residents)
 	canvas.hide()
 	add_child(guide)
 	guide.add_theme_constant_override("outline_size",6)
@@ -298,8 +302,16 @@ func _art():
 	illustration.polygon = points
 	illustration.uv = uv
 
+func _open_residents():
+	close()
+	game.residents.open_studio()
+
 func _input(event):
 	if get_tree().paused and not active: return
+	if active and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_O:
+		_open_residents()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.keycode == KEY_T:
 		if event.pressed and not event.echo:
 			if active: close()

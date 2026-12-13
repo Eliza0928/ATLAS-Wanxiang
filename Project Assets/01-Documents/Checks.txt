@@ -1,3 +1,53 @@
+ATLAS v1.0.2-residents / Windows x64 / Godot 4.7.2.stable.official.ed1daf0bf
+Tested on 2026-12-13 and 2026-12-14, using disposable local saves.
+
+Clean checkout: restored 547 base resources from the full Residents release,
+imported assets, ran check_release.py --display, rebuilt a 716-entry pack.
+All gameplay scripts, shaders and .tscn scenes match after newline normalization.
+The reimported lamp and cup contain different generated scene metadata.
+
+PASS abyss_marine_visitors
+PASS abyss_merge
+PASS atlas_ledger
+PASS atlas_residents
+PASS atmosphere
+PASS cockpit
+PASS eden_merge
+PASS garden_market
+PASS habitats
+PASS home_journey
+PASS hourglasses
+PASS memory
+PASS orbit_chairs
+PASS orbit_cleanup
+PASS orbit_flight
+PASS orbit_fx
+PASS orbit_kitchen
+PASS orbit_listening_corner
+PASS orbit_magnetic_surfaces
+PASS orbit_robot
+PASS orbit_robot_idle
+PASS pause_menu
+PASS player_jump
+PASS robot_follow
+PASS room
+PASS shared_controls
+PASS sleep_pod
+PASS wrist_terminal
+28/28 checks passed (27 headless plus cockpit with display)
+
+Extracted full and Lite Windows ZIPs, tested separately
+PASS 28/28 tests for each pack, including 83 economy assertions
+PASS 33/33 additional resident interaction checks with display for each pack
+PASS Same 716 paths in both packs, only textures and scenes differ
+PASS ZIP CRC and SHA-256
+
+Release files (SHA-256)
+f16cf589f9099fcf192912d77a9a28e94d9366a51af6c0c11076d325a855bba3  ATLAS-Residents-Lite-Windows-x64.zip
+d9c56d8a4a93526f62375b53924336cca887474abaad671244e860da53c54ff4  ATLAS-Residents-Windows-x64.zip
+
+--------------------------------------------------------
+
 ATLAS v1.0.2 / Windows x64 / Godot 4.7.2
 Headless tests
 PASS abyss_marine_visitors

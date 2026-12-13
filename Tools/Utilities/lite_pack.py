@@ -1,9 +1,9 @@
-"""Build a separate Windows Lite package from the ATLAS v1.0.2 Windows ZIP.
+"""Build Windows Lite from the verified v1.0.2 or Residents ZIP.
 
 Requires Python 3.11+, zstandard 0.26 and the Godot 4.7.2 console executable.
 Usage from the root:
   python Tools/Utilities/lite_pack.py --godot <godot.exe> \
-    --source Build/ATLAS-v1.0.2-Windows-x64.zip --output Build
+    --source Build/ATLAS-Residents-Windows-x64.zip --output Build
 Choose a temporary directory with at least 2 GB free via TMPDIR.
 """
 import argparse
@@ -23,7 +23,11 @@ import zstandard as zstd
 from release_pack import members, write_pack
 
 SOURCE_SHA = "e375c9ced8569f0cc4e284e6b76f6ad7527625fc1a6ed013862479c601fc9b3b"
-ZIP_NAME = "ATLAS-v1.0.2-Lite-Windows-x64.zip"
+RESIDENTS_SHA = "d9c56d8a4a93526f62375b53924336cca887474abaad671244e860da53c54ff4"
+SOURCES = {
+    SOURCE_SHA: ("ATLAS", "ATLAS-v1.0.2-Lite-Windows-x64.zip"),
+    RESIDENTS_SHA: ("ATLAS-Residents", "ATLAS-Residents-Lite-Windows-x64.zip"),
+}
 HEADER = struct.Struct("<4sIII")
 TEXTURE = struct.Struct("<IHHII")
 BLOCK_BYTES = {17: 8, 19: 16, 21: 16}
@@ -141,7 +145,7 @@ def convert_scenes(godot, source, folder):
 def bundle(folder, target):
     with zipfile.ZipFile(target, "x", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for filename in ("ATLAS.exe", "ATLAS.pck", "Play.txt", "Credits.txt", "Lite.txt"):
-            z.write(folder / filename, "ATLAS-Lite/" + filename)
+            z.write(folder / filename, folder.name + "/" + filename)
     with zipfile.ZipFile(target) as z:
         if z.testzip() is not None:
             raise ValueError("ZIP checksum mismatch")
@@ -149,26 +153,35 @@ def bundle(folder, target):
 
 
 def make_lite(source, godot, output):
-    if sha256(source) != SOURCE_SHA:
-        raise ValueError("Expected the ATLAS v1.0.2 Windows x64 ZIP")
+    checksum = sha256(source)
+    if checksum not in SOURCES:
+        raise ValueError("Expected a verified ATLAS v1.0.2 or Residents Windows ZIP")
+    prefix, archive_name = SOURCES[checksum]
     output.mkdir(exist_ok=True, parents=True)
-    dest = output / ZIP_NAME
+    dest = output / archive_name
     if dest.exists():
         raise FileExistsError(dest)
     with tempfile.TemporaryDirectory(prefix="AtlasLite-") as scratch:
         scratch = Path(scratch)
         scenes = scratch / "scenes"
-        folder = scratch / "ATLAS-Lite"
+        folder = scratch / (prefix + "-Lite")
         folder.mkdir()
         with zipfile.ZipFile(source) as z:
             for filename in ("ATLAS.exe", "Play.txt", "Credits.txt", "ATLAS.pck"):
                 out = scratch / "original.pck" if filename == "ATLAS.pck" else folder / filename
-                with z.open("ATLAS/" + filename) as src, out.open("wb") as dst:
+                with z.open(prefix + "/" + filename) as src, out.open("wb") as dst:
                     shutil.copyfileobj(src, dst, 1024 * 1024)
         pack = scratch / "original.pck"
         convert_scenes(godot, pack, scenes)
         write_pack(folder / "ATLAS.pck", convert(pack, scenes))
-        (folder / "Lite.txt").write_text(NOTES, encoding="utf-8-sig")
+        notes = NOTES
+        if checksum == RESIDENTS_SHA:
+            notes = NOTES.replace("v1.0.2", "v1.0.2-residents")
+            notes += "\n按 Home 回到 Luna 的家，按 O 进入造物工作室，按 K 查看摆件或挂牌。\n"
+            notes += "三位居民在同一台电脑上切换，造物从六款预生成模型中匹配。\n"
+            with (folder / "Credits.txt").open("a", encoding="utf-8") as credits:
+                credits.write("\nATLAS Residents: the return lamp and scallop cup use the team's pre-generated V2Fun assets.\n")
+        (folder / "Lite.txt").write_text(notes, encoding="utf-8-sig")
         bundle(folder, dest)
 
 

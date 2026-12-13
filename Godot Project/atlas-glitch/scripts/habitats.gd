@@ -58,6 +58,8 @@ var camera := Camera3D.new()
 var eden_update: Node3D
 var wrist_save_path := "user://atlas_wrist_v001.cfg"
 var wrist_terminal
+var residents
+var resident_save_path := "user://atlas_residents_v001.json"
 var garden_market
 var market_save_path := "user://garden_market_v001.cfg"
 var room_selector: CanvasLayer
@@ -281,6 +283,8 @@ func _ready():
 	if journey_stamps.count(true) == 3: display_seal()
 	pause_menu = preload("res://scripts/pause_menu.gd").new()
 	add_child(pause_menu)
+	residents = preload("res://scripts/atlas_residents.gd").new()
+	add_child(residents)
 	update_camera()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("ATLAS ready: ",rooms.size()," rooms, journey ",journey_stamps.count(true),"/3")
@@ -478,6 +482,7 @@ func switch_to(index:int):
 		marker.hide()
 		objective.text="探索云端花园 · Caps Lock 切换天气"
 	update_camera()
+	if residents != null: residents.room_changed()
 
 func sync_lighting():
 	var station := world == 1 and not dim
@@ -1077,7 +1082,7 @@ func update_room_help():
 	glass_hint.text = "G    沙漏   /   " + glass_action()
 	var special: String = ["B  图鉴", "Caps Lock  磁力靴", "Caps Lock  天气    B  交易站"][world]
 	var motion := "Q / E  升降" if world == 0 and abyss_flooded else "空格  跳跃"
-	room_help.text = "WASD  移动     " + motion + "     F  交互     T  腕端     Tab  切房     " + special + "     Esc  暂停     F1  按键"
+	room_help.text = "WASD 移动    " + motion + "    F 交互    T 腕端    O 造物与邻里    Tab 切房    " + special + "    Esc 暂停    F1 按键"
 	# The shortcut strip recedes after arrival. F1 restores it immediately.
 	room_help.modulate.a = 1.0 if expanded_help else 1.0 - smoothstep(7.0, 9.0, clock - room_since)
 	room_help.offset_top = -78 if expanded_help else -58
