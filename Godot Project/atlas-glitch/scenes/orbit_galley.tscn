@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/coffee_machine_v001.glb" id="coffee_machine"]
+[ext_resource type="PackedScene" path="res://models/kettle_v001.glb" id="kettle"]
+[ext_resource type="PackedScene" path="res://models/toaster_v001.glb" id="toaster"]
+[ext_resource type="PackedScene" path="res://models/orbit_kitchen_counter_v003.glb" id="counter"]
+
+[node name="Galley" type="Node3D"]
+
+[node name="KitchenCounter" parent="." instance=ExtResource("counter")]
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="coffee_machine" parent="." instance=ExtResource("coffee_machine")]
+position = Vector3(-0.68, 0.902, -0.065)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="kettle" parent="." instance=ExtResource("kettle")]
+position = Vector3(-0.22, 0.902, -0.065)
+rotation = Vector3(0, 2.7925268, 0)
+
+[node name="toaster" parent="." instance=ExtResource("toaster")]
+position = Vector3(0.20, 0.902, -0.065)
+rotation = Vector3(0, 1.5707963, 0)

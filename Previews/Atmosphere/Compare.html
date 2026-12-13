@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS 万象居所 · 美术实机对比</title>
+<meta name="color-scheme" content="dark">
+<style>
+*{box-sizing:border-box}
+:root{--a:#93d8ff;--muted:#9cabbe;--stroke:#263340;--paper:#eef5fa}
+body{margin:0;background:#0b111a;color:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(93%,1700px);margin:auto;padding-bottom:22px}
+header,nav,.brand,.bar,.options,.bottom,.markers,.index,.legend{display:flex;align-items:center}
+header,.bar,.bottom,.legend{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--stroke);gap:20px}
+.brand{gap:11px}.brand svg{color:var(--a)}.brand strong{font-size:20px;letter-spacing:.22em}
+.brand span{border-left:1px solid #3c4858;padding-left:15px;font-size:14px;letter-spacing:.14em;color:#c0ccda}
+nav{gap:clamp(20px,3vw,52px)}
+button,input{font:inherit;cursor:pointer}
+button{background:none;color:#b3bfce;border:0;padding:0;line-height:1.5;white-space:nowrap}
+button:hover{color:white}button:focus-visible,.stage:focus-within{outline:2px solid var(--a);outline-offset:4px}
+nav button{font-size:15px;position:relative;padding:6px 0}
+nav button small{font:11px ui-monospace,Consolas,monospace;letter-spacing:.09em;margin-right:9px}
+nav button[aria-pressed=true]{color:var(--a)}
+nav button[aria-pressed=true]:after{content:"";height:2px;position:absolute;inset:auto 0 -22px;background:var(--a)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(266px,21vw,358px);gap:clamp(26px,3.4vw,60px);padding-block:clamp(26px,4vh,55px) 25px;align-items:start}
+article{min-width:0}
+.bar{gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.options{gap:2px;padding:3px;background:#111d2a;border-radius:8px;border:1px solid var(--stroke)}
+.options button{font-size:14px;padding:6px 17px;border-radius:5px}
+.options button[aria-pressed=true]{color:#08131d;background:var(--a);font-weight:600}
+#expand{display:flex;gap:8px;align-items:center;font-size:13px}
+.stage{position:relative;aspect-ratio:16/9;background:#050911;border-radius:10px;overflow:hidden;isolation:isolate;--cut:48%;user-select:none}
+.stage img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.stage [hidden]{display:none}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.stage input{position:absolute;margin:0;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#handle{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 6px #0007;pointer-events:none}
+#handle span{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#f7fbff;color:#182337;box-shadow:0 1px 13px #0006}
+.tag{position:absolute;top:14px;padding:5px 12px;border-radius:4px;background:#0b1421d9;color:#eaf4ff;font-size:12px;letter-spacing:.08em;pointer-events:none}
+#ltag{left:14px}#rtag{right:14px;color:var(--a)}
+.legend{margin-top:13px;font-size:13px;gap:15px;color:var(--muted)}
+#info{margin:0}#count{white-space:nowrap;color:#768aa1;font:12px Consolas,monospace;letter-spacing:.12em}
+aside{padding-top:7px}
+.index{gap:12px;color:var(--a);font:600 12px/1.6 "Segoe UI",sans-serif;letter-spacing:.2em}
+.index:before{content:"";width:26px;border-top:1px solid}
+h1{font-size:clamp(28px,2.3vw,44px);letter-spacing:.04em;margin:12px 0 6px;line-height:1.4;font-weight:600}
+h2{font-size:clamp(17px,1.23vw,23px);margin:0 0 18px;font-weight:500;color:var(--a);letter-spacing:.015em}
+p{margin:0}
+#lead{font-size:15px;line-height:1.86;color:#c9d5e0}
+dl{border-top:1px solid var(--stroke);margin:22px 0 0;padding-top:20px}
+dt{font-size:14px;font-weight:600;margin-bottom:5px}
+dd{margin:0 0 16px;color:#afbdcd;font-size:14px;line-height:1.78}
+.markers{gap:8px;margin-bottom:14px}.markers i{height:6px;border-radius:3px;flex:1}
+.markers i:first-child{flex:2.4}.markers i:last-child{flex:.55}
+.bottom{gap:20px;padding-top:17px;border-top:1px solid var(--stroke);color:#91a2b6;font-size:13px}
+.bottom b{font-size:12px;font-weight:500;letter-spacing:.12em;white-space:nowrap}
+main.wide{max-width:calc((100vh - 146px)*1.7778);width:96%}
+main.wide header,main.wide aside,main.wide footer{display:none}
+main.wide .layout{grid-template-columns:1fr;padding-block:16px}
+@media(max-width:1100px){.options button{padding:6px 11px}.layout{gap:24px;grid-template-columns:minmax(0,1fr) 245px}dd{font-size:13px}#lead{font-size:14px}}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.brand span{display:none}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;grid-template-rows:auto auto auto 1fr}dl{grid-column:2;grid-row:1/5;margin:0;padding:0 0 0 20px;border:0;border-left:1px solid var(--stroke)}.markers{display:none}}
+@media(max-width:680px){header{display:block;padding:16px 0 11px}.brand{justify-content:center;margin-bottom:12px}.brand span{display:block}.brand strong{font-size:16px}.brand svg{width:32px;height:32px}nav{justify-content:space-between;gap:0}nav button{font-size:13px}nav button small{font-size:10px;margin-right:4px}nav button[aria-pressed=true]:after{bottom:-12px}
+.layout{padding-top:19px;gap:18px}.bar{gap:0;margin-bottom:10px}.options{flex:1;justify-content:space-between}.options button{font-size:12px;padding:6px 0;flex:auto}.tag{top:8px;padding:3px 6px;font-size:10px}#ltag{left:8px}#rtag{right:8px}#handle span{width:29px;height:29px}#expand{padding:7px;margin-left:4px}#expand span,#count,.bottom b{display:none}aside{display:block}dl{border:0;border-top:1px solid var(--stroke);margin-top:18px;padding:14px 0 0}.legend{font-size:12px;margin-top:9px}h1{font-size:26px;margin:5px 0}h2{margin-bottom:10px}.layout{padding-bottom:0}.bottom{font-size:12px}}
+.reading{margin-top:12px;color:#94abbe;font-size:13px;line-height:2}.reading a{color:#bfdcea;text-underline-offset:4px}main.wide .reading{display:none}</style>
+</head>
+<body><main>
+<header><div class="brand">
+<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<circle cx="24" cy="24" r="15.9"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-32 24 24)"/>
+<path d="M15 33l9-21 9 21M19 25h10" stroke="#eaf4ff" stroke-width="2"/><circle cx="39.2" cy="9.2" r="2.8" fill="#ffd69b" stroke="none"/>
+</svg><strong>ATLAS</strong><span>万象居所 · 视觉更新 1.0.2</span></div>
+<nav aria-label="选择房间">
+<button data-room="orbit"><small>02</small>轨道观星站</button>
+<button data-room="eden"><small>03</small>云端花园</button>
+<button data-room="abyss"><small>01</small>深海共生舱</button>
+</nav></header>
+<section class="layout">
+<article>
+<div class="bar">
+<div class="options" role="group" aria-label="查看方式">
+<button data-mode="before">旧版</button><button data-mode="split">拖动对比</button><button data-mode="after">新版</button><button data-mode="view">推荐构图</button><button data-mode="ui">原界面</button>
+</div>
+<button id="expand" aria-label="切换大图" title="切换大图 · Esc 退出"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 20 20"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>放大</span></button>
+</div>
+<div class="stage">
+<img id="right" alt="" draggable="false"><img id="left" alt="" draggable="false">
+<span class="tag" id="ltag">旧版</span><span class="tag" id="rtag">新版</span>
+<div id="handle"><span><svg width="21" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 3L3 8l5 5M14 3l5 5-5 5"/></svg></span></div>
+<input type="range" aria-label="旧版画面所占比例" min="0" max="100" value="48">
+</div>
+<div class="legend"><p id="info" aria-live="polite"></p><span id="count"></span></div>
+</article>
+<aside><div class="index"></div><h1></h1><h2></h2>
+<p id="lead"></p><dl><dt>我们改了什么</dt><dd id="work"></dd><dt>在游戏里试试</dt><dd id="check"></dd><dt>不用懂 3D 也能看出的细节</dt><dd id="hud"></dd></dl>
+<div class="markers" aria-hidden="true"><i></i><i></i><i></i><i></i></div></aside>
+</section>
+<footer class="bottom"><p>v1.0.1 与 v1.0.2 的 Godot 实机截图。对比使用同机位、同尺寸并隐藏界面。动态生物和水纹的相位会有差异。</p><b>GODOT 4.7.2　 /　 FORWARD+</b></footer><div class="reading">参考阅读　<a href="https://science.nasa.gov/earth/earth-observatory/purple-haze-aurora/">NASA 太空站极光摄影</a>　<a href="https://www.gdcvault.com/play/1024409/Creating-the-Art-of-ABZ">《ABZÛ》水下美术讲座</a>　<a href="https://github.com/SherwinJing/wanxiang-gallery#readme">《万相回旋》的视觉线索</a>　<a href="https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html">Godot 环境光与后期</a></div>
+</main>
+<script>
+const rooms={
+orbit:{title:'轨道观星站',sub:'第一眼看见窗外的极光',en:'ORBIT',accent:'#98d9ff',colors:['#203759','#4387bc','#75e1d9','#ebaa5c'],
+lead:'最先看右边的全息飞船。调暗以后，它还能被认出来，远处的极光也有了足够的空间。把记忆灯从舱背前移开，驾驶舱的形状更清晰。',
+work:'窗外两层青紫极光缓慢交错。驾驶舱和右墙共用星轨徽记，暖色灯笼和红椅与蓝色舱壁形成对比。保留朝向地球的驾驶视野。',
+check:'按 L 熄灯看极光，再按 G 到天花板上。观察地球、窗框和灯的朝向如何改变。按 H 可以单独关闭桌面投影。',
+hud:'把截图缩小到手机宽度。先看见窗景，再看见驾驶舱，最后才注意到能拿起的灯，这就是亮度和大小在引导视线。',
+view:'关闭室内灯后，窗外天光仍然可见。',ui:'翻转重力并站稳后，地球和舱室一起出现在头顶。',after:'观察窗外的青紫光带、驾驶舱徽记和桌面全息模型。',extra:['熄灯','翻转重力']},
+eden:{title:'云端花园',sub:'花瓣给书桌让出视线',en:'EDEN',accent:'#f3c796',colors:['#74834c','#bbd6ec','#efd2aa','#d39083'],
+lead:'同一个入口，原本占去右侧约三分之一的花瓣移到了画面边缘，最远处的云海和近处的书桌现在都能看清。',
+work:'用斜射暖阳在左墙留下树影。古树枝头增加垂花，苔地散落花朵，光线下有轻微飘动的花粉。远云用偏冷的颜色衬托木色家具。',
+check:'按 Caps Lock 依次看晴天、阴天和小雨，注意窗外、桌灯和花粉的变化。按 F8 切换流畅模式，花簇与花粉会隐藏。',
+hud:'看着木桌边缘，试着把对比分隔线左右移。能让人看见想去的地方，往往比继续增加家具更有用。',
+view:'阴天的天空光更柔和，室内灯光开始显现。',ui:'小雨时，天空转为冷灰色，书桌上的暖光更加明显。',after:'晴天实机。看看右侧书桌、左墙树影和古树枝头的花簇。',extra:['阴天','小雨']},
+abyss:{title:'深海共生舱',sub:'让鲸影和贝壳床同时被看见',en:'ABYSS',accent:'#81e2da',colors:['#122952','#236ba3','#77e3de','#eda198'],
+lead:'深海已经有漂亮的鲸影和贝壳床。保留这些特色，把抢眼的荧光绿和水纹收淡，给床头和书桌留出一小片暖色。',
+work:'靠近窗户的部分保持冷蓝。调低吊椅边缘与灯串的亮度，沙漏改为青色，翻转时再增强发光。排水后还有一套独立的室内光照。',
+check:'转向左边看贝壳床，再回到右边看吊椅灯串。按 G 排水，再按一次注水。观察水纹、远处雾气和室内暖光。',
+hud:'把手盖住前景最亮的部分，再放开。如果视线突然从鲸身跳到桌角，可以先降低局部灯光，再决定是否需要改变配色。',
+view:'桌边视角。右侧吊椅的灯串收暗，保留书桌和远处的鲸影。',ui:'排水后室内恢复清晰，窗外仍是海洋。',after:'留意沙漏、贝壳床和地面光纹。动态生物的位置会有细微差异。',extra:['桌边','排水']}
+};
+const pictures={"eden":{"before":"Before/garden.png","after":"After/garden.png","view":"After/cloudy.png","ui":"After/rain.png"},"orbit":{"before":"Before/orbit.png","after":"After/orbit.png","view":"After/night.png","ui":"After/gravity.png"},"abyss":{"before":"Before/abyss.png","after":"After/abyss.png","view":"After/desk.png","ui":"After/dry.png"}};
+const $=q=>document.querySelector(q),all=q=>document.querySelectorAll(q);
+const stage=$('.stage'),left=$('#left'),right=$('#right'),slider=$('input');
+let room='orbit',mode='split';
+function ratio(){
+ let x=Number(slider.value);
+ stage.style.setProperty('--cut',x+'%');
+ $('#ltag').hidden=mode!=='split'||x<22;
+ $('#rtag').hidden=mode!=='split'||x>78;
+ slider.setAttribute('aria-valuetext','旧版 '+x+'%，新版 '+(100-x)+'%');
+}
+function render(){
+ let r=rooms[room],dual=mode==='split',pics=pictures[room];
+ document.documentElement.style.setProperty('--a',r.accent);
+ $('[data-mode="view"]').textContent=r.extra[0];$('[data-mode="ui"]').textContent=r.extra[1];
+ for(const el of all('nav button'))el.setAttribute('aria-pressed',el.dataset.room===room);
+ for(const el of all('.options button'))el.setAttribute('aria-pressed',el.dataset.mode===mode);
+ for(const [sel,txt] of Object.entries({'.index':r.en+'   /   ATLAS','h1':r.title,'h2':r.sub,'#lead':r.lead,'#work':r.work,'#check':r.check,'#hud':r.hud})) $(sel).textContent=txt;
+ all('i').forEach((e,i)=>e.style.background=r.colors[i]);
+ const key=dual?'after':mode;
+ if(right.dataset.key!==room+key){right.src=pics[key];right.dataset.key=room+key}
+ if(left.dataset.key!==room){left.src=pics.before;left.dataset.key=room}
+ right.alt=r.title+' · '+({before:'旧版',after:'新版',view:r.extra[0],ui:r.extra[1]})[key];
+ left.alt=r.title+' · 旧版';
+ slider.hidden=left.hidden=$('#handle').hidden=!dual;
+ $('#info').textContent=({split:'左右拖动分隔线，比较同一机位的画面。也可以用方向键微调。',before:'旧版的对照机位，已隐藏游戏界面。',after:r.after,view:r.view,ui:r.ui})[mode];
+ $('#count').textContent=mode==='view'?'ALT  /  16:9':'A–B  /  16:9';
+ ratio();
+}
+all('nav button').forEach(el=>el.onclick=()=>{room=el.dataset.room;slider.value=48;render()});
+all('.options button').forEach(el=>el.onclick=()=>{mode=el.dataset.mode;if(mode==='split')slider.value=48;render()});
+slider.oninput=ratio;
+function wide(toggle){$('main').classList.toggle('wide',toggle);$('#expand span').textContent=toggle?'还原':'放大';$('#expand').setAttribute('aria-pressed',toggle)}
+$('#expand').onclick=()=>wide(!$('main').classList.contains('wide'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')wide(false)});
+render();
+</script>
+</body></html>

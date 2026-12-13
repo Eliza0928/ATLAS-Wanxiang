@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://6a24mnp3lq31"]
+
+[ext_resource type="Script" uid="uid://dhd2x2j6fv7om" path="res://scripts/habitats.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cynmqlx16p52h" path="res://models/abyss_v002.glb" id="2"]
+[ext_resource type="PackedScene" uid="uid://dttrx8qpsvfw0" path="res://models/orbit_v002.glb" id="3"]
+[ext_resource type="PackedScene" uid="uid://d1qaybdkipq6t" path="res://models/orbit_astrolabe_board_v001.glb" id="AstrolabeBoard"]
+[ext_resource type="PackedScene" uid="uid://dhteiogylpewj" path="res://models/orbit_capsule_coffee_table_v002.glb" id="CoffeeTable"]
+[ext_resource type="PackedScene" uid="uid://cw0dskhij1prn" path="res://models/orbit_high_back_egg_chair_v003.glb" id="EggChair"]
+[ext_resource type="PackedScene" uid="uid://bhu6tbus81x1n" path="res://models/orbit_flight_simulator_v006.glb" id="FlightSimulator"]
+[ext_resource type="PackedScene" path="res://scenes/orbit_galley.tscn" id="galley"]
+[ext_resource type="PackedScene" uid="uid://dfml7fdx8uxe4" path="res://models/orbit_listening_bench_v001.glb" id="ListeningBench"]
+[ext_resource type="PackedScene" uid="uid://c44j5370pi8vn" path="res://models/orbit_maglev_lounge_chair_v003.glb" id="LoungeChair"]
+[ext_resource type="PackedScene" path="res://scenes/orbit_shell_v005.tscn" id="opening"]
+[ext_resource type="PackedScene" path="res://scenes/orbit_diy_robot_v007.tscn" id="Robot"]
+[ext_resource type="PackedScene" uid="uid://c8c722sxuprue" path="res://models/orbit_sleep_pod_v006.glb" id="SleepPod"]
+[ext_resource type="PackedScene" uid="uid://doobvpvr8u5xj" path="res://models/retro_turntable_v002.glb" id="Turntable"]
+[ext_resource type="PackedScene" path="res://scenes/orbit_window_vista.tscn" id="vista"]
+
+[node name="Habitats" type="Node3D" unique_id=599851110]
+script = ExtResource("1")
+
+[node name="Abyss" parent="." unique_id=805996384 instance=ExtResource("2")]
+visible = false
+
+[node name="Orbit" parent="." unique_id=1967795940 instance=ExtResource("3")]
+visible = false
+
+[node name="OrbitFurnishings" type="Node3D" parent="." unique_id=455098690]
+
+[node name="FlightSimulator" parent="OrbitFurnishings" unique_id=705828621 instance=ExtResource("FlightSimulator")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6536008, 2.3841858e-07, -1.3444124)
+metadata/action = "Cockpit"
+
+[node name="SleepPod" parent="OrbitFurnishings" unique_id=1906104133 instance=ExtResource("SleepPod")]
+transform = Transform3D(-0.011098025, 0, -0.9999384, 0, 1, 0, 0.9999384, 0, -0.011098025, -2.9443183, -0.021137476, -0.3217882)
+metadata/action = "Bed"
+
+[node name="Robot" parent="OrbitFurnishings" unique_id=565098795 instance=ExtResource("Robot")]
+transform = Transform3D(-0.18325488, 0, -0.98306555, 0, 1, 0, 0.98306555, 0, -0.18325488, -3.0999312, 0, 2.4085875)
+
+[node name="EggChair" parent="OrbitFurnishings" unique_id=1072517247 instance=ExtResource("EggChair")]
+transform = Transform3D(0.36221385, 0, 0.7910125, 0, 0.8699999, 0, -0.7910125, 0, 0.36221385, 3.8892493, 0, 1.303685)
+metadata/action = "Seat"
+
+[node name="LoungeChair" parent="OrbitFurnishings" unique_id=665150953 instance=ExtResource("LoungeChair")]
+transform = Transform3D(-0.63645124, 0, 0.6781078, 0, 0.9300001, 0, -0.6781078, 0, -0.63645124, 3.6981568, 0, -0.57801557)
+metadata/action = "Lounge"
+
+[node name="CoffeeTable" parent="OrbitFurnishings" unique_id=1511190614 instance=ExtResource("CoffeeTable")]
+transform = Transform3D(-0.43027678, 0, 0.79048204, 0, 0.9, 0, -0.79048204, 0, -0.43027678, 2.5587578, 0, 0.7557284)
+
+[node name="ListeningBench" parent="OrbitFurnishings" unique_id=1061864396 instance=ExtResource("ListeningBench")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.19, 0, 3.04)
+
+[node name="Turntable" parent="OrbitFurnishings" unique_id=2040648814 instance=ExtResource("Turntable")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.19, 0.45, 3.419)
+
+[node name="AstrolabeBoard" parent="OrbitFurnishings" unique_id=2072622993 instance=ExtResource("AstrolabeBoard")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.508, 0.81, 3.105)
+
+[node name="Galley" parent="OrbitFurnishings" unique_id=2042886482 instance=ExtResource("galley")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 4)
+
+[node name="OrbitShell" parent="." unique_id=196166372 instance=ExtResource("opening")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034247875, -0.015423775, 0.017469883)
+
+[node name="OrbitWindowVista" parent="." unique_id=109147203 instance=ExtResource("vista")]

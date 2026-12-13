@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/orbit_interior_shell_v005.glb" id="shell"]
+[ext_resource type="Script" path="res://scripts/orbit_glazing.gd" id="glazing"]
+
+[sub_resource type="BoxMesh" id="Floor"]
+size = Vector3(9.4, 0.2, 9.4)
+
+[sub_resource type="BoxMesh" id="Ceiling"]
+size = Vector3(9.4, 0.2, 9.4)
+
+[sub_resource type="BoxMesh" id="West"]
+size = Vector3(0.2, 6, 9)
+
+[sub_resource type="BoxMesh" id="East"]
+size = Vector3(0.2, 6, 9)
+
+[sub_resource type="BoxMesh" id="Sill"]
+size = Vector3(9.4, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="Lintel"]
+size = Vector3(9.4, 0.4, 0.2)
+
+[sub_resource type="BoxMesh" id="LeftPier"]
+size = Vector3(0.5, 5.6, 0.2)
+
+[sub_resource type="BoxMesh" id="RightPier"]
+size = Vector3(0.5, 5.6, 0.2)
+
+[sub_resource type="BoxMesh" id="EntryWest"]
+size = Vector3(6, 6, 0.2)
+
+[sub_resource type="BoxMesh" id="EntryEast"]
+size = Vector3(1.5, 6, 0.2)
+
+[sub_resource type="BoxMesh" id="EntryHeader"]
+size = Vector3(1.5, 3.5, 0.2)
+
+[sub_resource type="BoxMesh" id="AirlockFloor"]
+size = Vector3(1.9, 0.2, 1.15)
+
+[sub_resource type="BoxMesh" id="AirlockRoof"]
+size = Vector3(1.9, 0.2, 1.1)
+
+[sub_resource type="BoxMesh" id="AirlockWest"]
+size = Vector3(0.2, 2.5, 1.1)
+
+[sub_resource type="BoxMesh" id="AirlockEast"]
+size = Vector3(0.2, 2.5, 1.1)
+
+[sub_resource type="BoxMesh" id="AirlockEnd"]
+size = Vector3(1.9, 2.5, 0.2)
+
+[node name="OrbitShell" type="Node3D"]
+script = ExtResource("glazing")
+
+[node name="Visuals" parent="." instance=ExtResource("shell")]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("Floor")
+position = Vector3(0, -0.1, 0)
+metadata/solid = true
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("Ceiling")
+position = Vector3(0, 6.1, 0)
+metadata/solid = true
+
+[node name="West" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("West")
+position = Vector3(-4.6, 3, 0)
+metadata/solid = true
+
+[node name="East" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("East")
+position = Vector3(4.6, 3, 0)
+metadata/solid = true
+
+[node name="Sill" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("Sill")
+position = Vector3(0, -0.1, -4.6)
+metadata/solid = true
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("Lintel")
+position = Vector3(0, 5.8, -4.6)
+metadata/solid = true
+
+[node name="LeftPier" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("LeftPier")
+position = Vector3(-4.45, 2.8, -4.6)
+metadata/solid = true
+
+[node name="RightPier" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("RightPier")
+position = Vector3(4.45, 2.8, -4.6)
+metadata/solid = true
+
+[node name="EntryWest" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("EntryWest")
+position = Vector3(-1.5, 3, 4.6)
+metadata/solid = true
+
+[node name="EntryEast" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("EntryEast")
+position = Vector3(3.75, 3, 4.6)
+metadata/solid = true
+
+[node name="EntryHeader" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("EntryHeader")
+position = Vector3(2.25, 4.25, 4.6)
+metadata/solid = true
+
+[node name="AirlockFloor" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("AirlockFloor")
+position = Vector3(2.25, -0.1, 5.27)
+metadata/solid = true
+
+[node name="AirlockRoof" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("AirlockRoof")
+position = Vector3(2.25, 2.6, 5.24)
+metadata/solid = true
+
+[node name="AirlockWest" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("AirlockWest")
+position = Vector3(1.4, 1.25, 5.24)
+metadata/solid = true
+
+[node name="AirlockEast" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("AirlockEast")
+position = Vector3(3.1, 1.25, 5.24)
+metadata/solid = true
+
+[node name="AirlockEnd" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("AirlockEnd")
+position = Vector3(2.25, 1.25, 5.8)
+metadata/solid = true

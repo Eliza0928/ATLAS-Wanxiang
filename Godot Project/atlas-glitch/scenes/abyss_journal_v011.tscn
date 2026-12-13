@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/abyss_light_v004.tscn" id="1_room"]
+[ext_resource type="Script" path="res://scripts/abyss_journal_v011.gd" id="2_journal"]
+[ext_resource type="Script" path="res://scripts/abyss_beachcombing_v011.gd" id="3_curios"]
+
+[ext_resource type="Script" path="res://scripts/abyss_marine_swimmer.gd" id="swimmer"]
+[ext_resource type="Script" path="res://scripts/abyss_marine_desk.gd" id="desk"]
+
+[node name="AbyssJournal" instance=ExtResource("1_room")]
+script = ExtResource("2_journal")
+
+[node name="Beachcombing" type="Node3D" parent="."]
+script = ExtResource("3_curios")
+
+[node name="MarineSwimmer" type="Node3D" parent="."]
+script = ExtResource("swimmer")
+
+[node name="MarineDesk" type="Node3D" parent="."]
+script = ExtResource("desk")
+
+[connection signal="visitor_requested" from="MarineDesk" to="MarineSwimmer" method="invite"]

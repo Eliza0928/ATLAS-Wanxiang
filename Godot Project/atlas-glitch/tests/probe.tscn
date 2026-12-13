@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://52m5k15qlxre"]
+
+[ext_resource type="Script" uid="uid://636ha7w0qqxq" path="res://tests/probe.gd" id="1"]
+[ext_resource type="Shader" uid="uid://pj0yhb6dihmg" path="res://tests/probe.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="Mat"]
+shader = ExtResource("2")
+
+[node name="Probe" type="ColorRect" unique_id=168630955]
+material = SubResource("Mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.07058824, 0.8901961, 0.8156863, 1)
+script = ExtResource("1")

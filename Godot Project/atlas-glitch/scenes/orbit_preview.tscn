@@ -1,0 +1,765 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/orbit_shell_v005.tscn" id="opening"]
+[ext_resource type="Script" path="res://scripts/orbit_preview.gd" id="controls"]
+[ext_resource type="PackedScene" uid="uid://bhu6tbus81x1n" path="res://models/orbit_flight_simulator_v006.glb" id="asset0"]
+[ext_resource type="PackedScene" path="res://models/orbit_sleep_pod_v006.glb" id="asset1"]
+[ext_resource type="PackedScene" path="res://scenes/orbit_diy_robot_v007.tscn" id="asset2"]
+[ext_resource type="PackedScene" path="res://models/orbit_high_back_egg_chair_v003.glb" id="asset3"]
+[ext_resource type="PackedScene" path="res://models/orbit_maglev_lounge_chair_v003.glb" id="asset4"]
+[ext_resource type="PackedScene" path="res://models/orbit_capsule_coffee_table_v002.glb" id="asset5"]
+
+[sub_resource type="StandardMaterial3D" id="Space"]
+albedo_color = Color(0.015,0.032,0.09, 1)
+metallic = 0
+roughness = 0.49
+
+[sub_resource type="StandardMaterial3D" id="Star"]
+albedo_color = Color(0.69,0.85,1, 1)
+metallic = 0
+roughness = 0.49
+emission_enabled = true
+emission = Color(0.69,0.85,1, 1)
+emission_energy_multiplier = 1.9
+
+[sub_resource type="StandardMaterial3D" id="Planet"]
+albedo_color = Color(0.16,0.38,0.67, 1)
+metallic = 0.12
+roughness = 0.49
+
+[sub_resource type="BoxMesh" id="MeshHorizon"]
+material = SubResource("Space")
+size = Vector3(7.8, 3.98, 0.1)
+
+[sub_resource type="BoxMesh" id="MeshStar00"]
+material = SubResource("Star")
+size = Vector3(0.01635, 0.01635, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar01"]
+material = SubResource("Star")
+size = Vector3(0.01384, 0.01384, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar02"]
+material = SubResource("Star")
+size = Vector3(0.0194, 0.0194, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar03"]
+material = SubResource("Star")
+size = Vector3(0.01345, 0.01345, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar04"]
+material = SubResource("Star")
+size = Vector3(0.01437, 0.01437, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar05"]
+material = SubResource("Star")
+size = Vector3(0.0152, 0.0152, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar06"]
+material = SubResource("Star")
+size = Vector3(0.00931, 0.00931, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar07"]
+material = SubResource("Star")
+size = Vector3(0.00845, 0.00845, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar08"]
+material = SubResource("Star")
+size = Vector3(0.01596, 0.01596, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar09"]
+material = SubResource("Star")
+size = Vector3(0.01987, 0.01987, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar10"]
+material = SubResource("Star")
+size = Vector3(0.00969, 0.00969, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar11"]
+material = SubResource("Star")
+size = Vector3(0.01142, 0.01142, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar12"]
+material = SubResource("Star")
+size = Vector3(0.01422, 0.01422, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar13"]
+material = SubResource("Star")
+size = Vector3(0.01563, 0.01563, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar14"]
+material = SubResource("Star")
+size = Vector3(0.0132, 0.0132, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar15"]
+material = SubResource("Star")
+size = Vector3(0.01975, 0.01975, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar16"]
+material = SubResource("Star")
+size = Vector3(0.01606, 0.01606, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar17"]
+material = SubResource("Star")
+size = Vector3(0.0144, 0.0144, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar18"]
+material = SubResource("Star")
+size = Vector3(0.01432, 0.01432, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar19"]
+material = SubResource("Star")
+size = Vector3(0.02042, 0.02042, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar20"]
+material = SubResource("Star")
+size = Vector3(0.01473, 0.01473, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar21"]
+material = SubResource("Star")
+size = Vector3(0.01069, 0.01069, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar22"]
+material = SubResource("Star")
+size = Vector3(0.01438, 0.01438, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar23"]
+material = SubResource("Star")
+size = Vector3(0.01163, 0.01163, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar24"]
+material = SubResource("Star")
+size = Vector3(0.01578, 0.01578, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar25"]
+material = SubResource("Star")
+size = Vector3(0.01962, 0.01962, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar26"]
+material = SubResource("Star")
+size = Vector3(0.00969, 0.00969, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar27"]
+material = SubResource("Star")
+size = Vector3(0.01888, 0.01888, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar28"]
+material = SubResource("Star")
+size = Vector3(0.01788, 0.01788, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar29"]
+material = SubResource("Star")
+size = Vector3(0.02093, 0.02093, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar30"]
+material = SubResource("Star")
+size = Vector3(0.00857, 0.00857, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar31"]
+material = SubResource("Star")
+size = Vector3(0.01267, 0.01267, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar32"]
+material = SubResource("Star")
+size = Vector3(0.0145, 0.0145, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar33"]
+material = SubResource("Star")
+size = Vector3(0.0087, 0.0087, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar34"]
+material = SubResource("Star")
+size = Vector3(0.01736, 0.01736, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar35"]
+material = SubResource("Star")
+size = Vector3(0.01853, 0.01853, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar36"]
+material = SubResource("Star")
+size = Vector3(0.01844, 0.01844, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar37"]
+material = SubResource("Star")
+size = Vector3(0.00966, 0.00966, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar38"]
+material = SubResource("Star")
+size = Vector3(0.01017, 0.01017, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar39"]
+material = SubResource("Star")
+size = Vector3(0.00847, 0.00847, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar40"]
+material = SubResource("Star")
+size = Vector3(0.0131, 0.0131, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar41"]
+material = SubResource("Star")
+size = Vector3(0.014, 0.014, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar42"]
+material = SubResource("Star")
+size = Vector3(0.01302, 0.01302, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar43"]
+material = SubResource("Star")
+size = Vector3(0.00951, 0.00951, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar44"]
+material = SubResource("Star")
+size = Vector3(0.00832, 0.00832, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar45"]
+material = SubResource("Star")
+size = Vector3(0.01552, 0.01552, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar46"]
+material = SubResource("Star")
+size = Vector3(0.01275, 0.01275, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar47"]
+material = SubResource("Star")
+size = Vector3(0.01939, 0.01939, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar48"]
+material = SubResource("Star")
+size = Vector3(0.01224, 0.01224, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar49"]
+material = SubResource("Star")
+size = Vector3(0.0137, 0.0137, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar50"]
+material = SubResource("Star")
+size = Vector3(0.00915, 0.00915, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar51"]
+material = SubResource("Star")
+size = Vector3(0.01704, 0.01704, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar52"]
+material = SubResource("Star")
+size = Vector3(0.01264, 0.01264, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar53"]
+material = SubResource("Star")
+size = Vector3(0.02093, 0.02093, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar54"]
+material = SubResource("Star")
+size = Vector3(0.01977, 0.01977, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar55"]
+material = SubResource("Star")
+size = Vector3(0.01087, 0.01087, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar56"]
+material = SubResource("Star")
+size = Vector3(0.02011, 0.02011, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar57"]
+material = SubResource("Star")
+size = Vector3(0.01413, 0.01413, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar58"]
+material = SubResource("Star")
+size = Vector3(0.0084, 0.0084, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar59"]
+material = SubResource("Star")
+size = Vector3(0.01218, 0.01218, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar60"]
+material = SubResource("Star")
+size = Vector3(0.01864, 0.01864, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar61"]
+material = SubResource("Star")
+size = Vector3(0.02065, 0.02065, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar62"]
+material = SubResource("Star")
+size = Vector3(0.01338, 0.01338, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar63"]
+material = SubResource("Star")
+size = Vector3(0.01725, 0.01725, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar64"]
+material = SubResource("Star")
+size = Vector3(0.01164, 0.01164, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar65"]
+material = SubResource("Star")
+size = Vector3(0.01856, 0.01856, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar66"]
+material = SubResource("Star")
+size = Vector3(0.01149, 0.01149, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar67"]
+material = SubResource("Star")
+size = Vector3(0.01022, 0.01022, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar68"]
+material = SubResource("Star")
+size = Vector3(0.01388, 0.01388, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar69"]
+material = SubResource("Star")
+size = Vector3(0.01044, 0.01044, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar70"]
+material = SubResource("Star")
+size = Vector3(0.0141, 0.0141, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar71"]
+material = SubResource("Star")
+size = Vector3(0.0146, 0.0146, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar72"]
+material = SubResource("Star")
+size = Vector3(0.01034, 0.01034, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar73"]
+material = SubResource("Star")
+size = Vector3(0.02087, 0.02087, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar74"]
+material = SubResource("Star")
+size = Vector3(0.01224, 0.01224, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar75"]
+material = SubResource("Star")
+size = Vector3(0.01921, 0.01921, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar76"]
+material = SubResource("Star")
+size = Vector3(0.02048, 0.02048, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar77"]
+material = SubResource("Star")
+size = Vector3(0.01203, 0.01203, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar78"]
+material = SubResource("Star")
+size = Vector3(0.01522, 0.01522, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar79"]
+material = SubResource("Star")
+size = Vector3(0.01157, 0.01157, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar80"]
+material = SubResource("Star")
+size = Vector3(0.01271, 0.01271, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar81"]
+material = SubResource("Star")
+size = Vector3(0.01127, 0.01127, 0.012)
+
+[sub_resource type="BoxMesh" id="MeshStar82"]
+material = SubResource("Star")
+size = Vector3(0.00986, 0.00986, 0.012)
+
+[sub_resource type="SphereMesh" id="MeshOrbitalBody"]
+material = SubResource("Planet")
+radius = 0.67
+height = 1.34
+
+[sub_resource type="Environment" id="Studio"]
+background_mode = 1
+background_color = Color(0.074,0.106,0.14,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.91,0.95,1,1)
+ambient_light_energy = 0.48
+tonemap_mode = 2
+
+[node name="OrbitGallery" type="Node3D"]
+script = ExtResource("controls")
+
+[node name="Shell" parent="." instance=ExtResource("opening")]
+
+[node name="Horizon" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshHorizon")
+position = Vector3(0, 2.4, -4.88)
+
+[node name="Star00" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar00")
+position = Vector3(0.58468, 1.25855, -4.813)
+
+[node name="Star01" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar01")
+position = Vector3(3.23255, 0.66793, -4.813)
+
+[node name="Star02" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar02")
+position = Vector3(-1.06105, 1.55363, -4.813)
+
+[node name="Star03" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar03")
+position = Vector3(3.37913, 3.40598, -4.813)
+
+[node name="Star04" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar04")
+position = Vector3(2.6921, 0.89555, -4.813)
+
+[node name="Star05" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar05")
+position = Vector3(-0.21749, 0.78365, -4.813)
+
+[node name="Star06" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar06")
+position = Vector3(-0.89306, 1.84052, -4.813)
+
+[node name="Star07" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar07")
+position = Vector3(1.21226, 1.00354, -4.813)
+
+[node name="Star08" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar08")
+position = Vector3(2.66515, 1.63389, -4.813)
+
+[node name="Star09" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar09")
+position = Vector3(1.63543, 3.25284, -4.813)
+
+[node name="Star10" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar10")
+position = Vector3(-2.47078, 2.12943, -4.813)
+
+[node name="Star11" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar11")
+position = Vector3(1.58543, 1.33634, -4.813)
+
+[node name="Star12" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar12")
+position = Vector3(-1.80584, 3.10059, -4.813)
+
+[node name="Star13" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar13")
+position = Vector3(2.3871, 2.63594, -4.813)
+
+[node name="Star14" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar14")
+position = Vector3(1.23465, 1.71542, -4.813)
+
+[node name="Star15" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar15")
+position = Vector3(-1.55336, 1.25591, -4.813)
+
+[node name="Star16" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar16")
+position = Vector3(0.7953, 2.15122, -4.813)
+
+[node name="Star17" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar17")
+position = Vector3(-2.3377, 3.67915, -4.813)
+
+[node name="Star18" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar18")
+position = Vector3(-1.46053, 3.01464, -4.813)
+
+[node name="Star19" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar19")
+position = Vector3(1.47903, 0.97469, -4.813)
+
+[node name="Star20" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar20")
+position = Vector3(2.76438, 0.98034, -4.813)
+
+[node name="Star21" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar21")
+position = Vector3(-3.37281, 0.73061, -4.813)
+
+[node name="Star22" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar22")
+position = Vector3(-3.12041, 3.94567, -4.813)
+
+[node name="Star23" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar23")
+position = Vector3(0.38434, 3.0962, -4.813)
+
+[node name="Star24" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar24")
+position = Vector3(-0.10895, 3.04505, -4.813)
+
+[node name="Star25" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar25")
+position = Vector3(-1.33805, 0.73558, -4.813)
+
+[node name="Star26" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar26")
+position = Vector3(3.51845, 4.04092, -4.813)
+
+[node name="Star27" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar27")
+position = Vector3(-2.14817, 1.25556, -4.813)
+
+[node name="Star28" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar28")
+position = Vector3(-0.63101, 3.19098, -4.813)
+
+[node name="Star29" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar29")
+position = Vector3(-0.09311, 1.24938, -4.813)
+
+[node name="Star30" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar30")
+position = Vector3(0.52402, 3.24204, -4.813)
+
+[node name="Star31" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar31")
+position = Vector3(0.51496, 3.29028, -4.813)
+
+[node name="Star32" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar32")
+position = Vector3(-0.58903, 3.57301, -4.813)
+
+[node name="Star33" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar33")
+position = Vector3(1.0509, 1.83293, -4.813)
+
+[node name="Star34" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar34")
+position = Vector3(0.21018, 2.72324, -4.813)
+
+[node name="Star35" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar35")
+position = Vector3(-0.72278, 3.41752, -4.813)
+
+[node name="Star36" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar36")
+position = Vector3(-3.02021, 0.95742, -4.813)
+
+[node name="Star37" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar37")
+position = Vector3(2.33087, 3.35284, -4.813)
+
+[node name="Star38" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar38")
+position = Vector3(3.15922, 0.95772, -4.813)
+
+[node name="Star39" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar39")
+position = Vector3(1.00029, 3.08441, -4.813)
+
+[node name="Star40" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar40")
+position = Vector3(1.43863, 0.91238, -4.813)
+
+[node name="Star41" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar41")
+position = Vector3(-1.90436, 3.28616, -4.813)
+
+[node name="Star42" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar42")
+position = Vector3(-3.17484, 3.57257, -4.813)
+
+[node name="Star43" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar43")
+position = Vector3(2.82782, 1.10406, -4.813)
+
+[node name="Star44" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar44")
+position = Vector3(-1.39905, 2.03536, -4.813)
+
+[node name="Star45" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar45")
+position = Vector3(0.87192, 3.38457, -4.813)
+
+[node name="Star46" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar46")
+position = Vector3(-0.06386, 3.52486, -4.813)
+
+[node name="Star47" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar47")
+position = Vector3(-2.68282, 1.40299, -4.813)
+
+[node name="Star48" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar48")
+position = Vector3(-2.69398, 2.00176, -4.813)
+
+[node name="Star49" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar49")
+position = Vector3(2.97107, 2.80529, -4.813)
+
+[node name="Star50" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar50")
+position = Vector3(-1.41029, 1.4667, -4.813)
+
+[node name="Star51" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar51")
+position = Vector3(-0.69266, 2.62579, -4.813)
+
+[node name="Star52" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar52")
+position = Vector3(-1.33805, 1.06357, -4.813)
+
+[node name="Star53" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar53")
+position = Vector3(3.34853, 3.16151, -4.813)
+
+[node name="Star54" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar54")
+position = Vector3(0.60965, 2.39815, -4.813)
+
+[node name="Star55" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar55")
+position = Vector3(-2.17503, 1.36712, -4.813)
+
+[node name="Star56" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar56")
+position = Vector3(-2.01073, 0.98851, -4.813)
+
+[node name="Star57" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar57")
+position = Vector3(-0.31012, 2.3152, -4.813)
+
+[node name="Star58" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar58")
+position = Vector3(-2.5441, 1.1308, -4.813)
+
+[node name="Star59" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar59")
+position = Vector3(2.55903, 1.04248, -4.813)
+
+[node name="Star60" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar60")
+position = Vector3(3.55132, 3.41784, -4.813)
+
+[node name="Star61" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar61")
+position = Vector3(-2.56632, 2.19076, -4.813)
+
+[node name="Star62" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar62")
+position = Vector3(0.88974, 3.76956, -4.813)
+
+[node name="Star63" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar63")
+position = Vector3(-0.27008, 3.83555, -4.813)
+
+[node name="Star64" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar64")
+position = Vector3(-2.81895, 3.7527, -4.813)
+
+[node name="Star65" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar65")
+position = Vector3(-3.53718, 3.23171, -4.813)
+
+[node name="Star66" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar66")
+position = Vector3(-2.92197, 2.28419, -4.813)
+
+[node name="Star67" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar67")
+position = Vector3(-1.12106, 3.39283, -4.813)
+
+[node name="Star68" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar68")
+position = Vector3(2.92894, 2.3942, -4.813)
+
+[node name="Star69" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar69")
+position = Vector3(-0.31802, 2.65982, -4.813)
+
+[node name="Star70" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar70")
+position = Vector3(-2.08715, 2.34078, -4.813)
+
+[node name="Star71" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar71")
+position = Vector3(3.12301, 0.54907, -4.813)
+
+[node name="Star72" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar72")
+position = Vector3(2.1768, 3.75765, -4.813)
+
+[node name="Star73" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar73")
+position = Vector3(-0.18259, 2.37367, -4.813)
+
+[node name="Star74" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar74")
+position = Vector3(-0.69189, 1.77024, -4.813)
+
+[node name="Star75" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar75")
+position = Vector3(1.60412, 2.48533, -4.813)
+
+[node name="Star76" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar76")
+position = Vector3(2.12294, 1.95128, -4.813)
+
+[node name="Star77" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar77")
+position = Vector3(0.91457, 4.09153, -4.813)
+
+[node name="Star78" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar78")
+position = Vector3(-1.09007, 3.81733, -4.813)
+
+[node name="Star79" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar79")
+position = Vector3(-2.37536, 2.39716, -4.813)
+
+[node name="Star80" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar80")
+position = Vector3(-0.18009, 3.23377, -4.813)
+
+[node name="Star81" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar81")
+position = Vector3(2.88, 3.76523, -4.813)
+
+[node name="Star82" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshStar82")
+position = Vector3(-2.21599, 3.97796, -4.813)
+
+[node name="OrbitalBody" type="MeshInstance3D" parent="Shell"]
+mesh = SubResource("MeshOrbitalBody")
+position = Vector3(-2, 1.54, -4.78)
+scale = Vector3(1,1,0.13)
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="OrbitFlightSimulator" parent="Furniture" instance=ExtResource("asset0")]
+position = Vector3(0.1, 0, -2.85)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="OrbitSleepPod" parent="Furniture" instance=ExtResource("asset1")]
+position = Vector3(-3.25, 0, -2)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="OrbitDIYRobot" parent="Furniture" instance=ExtResource("asset2")]
+position = Vector3(-1, 0, 1.05)
+rotation = Vector3(0, 2.53073, 0)
+
+[node name="OrbitHighBackEggChair" parent="Furniture" instance=ExtResource("asset3")]
+position = Vector3(0.4, 0, -0.95)
+rotation = Vector3(0, -2.61799, 0)
+
+[node name="OrbitMaglevLoungeChair" parent="Furniture" instance=ExtResource("asset4")]
+position = Vector3(2.28, 0, -0.77)
+rotation = Vector3(0, 2.44346, 0)
+
+[node name="OrbitCapsuleCoffeeTable" parent="Furniture" instance=ExtResource("asset5")]
+position = Vector3(1.25, 0, 0.87)
+rotation = Vector3(0, 0.0, 0)
+
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Studio")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.92, -0.74, 0)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="Fill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.58, 2.15, 0)
+light_color = Color(1,0.88,0.74,1)
+light_energy = 0.32
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true

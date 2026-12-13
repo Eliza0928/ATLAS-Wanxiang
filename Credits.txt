@@ -1,0 +1,151 @@
+Godot Engine https://godotengine.org/license/
+
+Retro Kitchen Appliance Pack — Osian3D (OsianOHM)
+https://sketchfab.com/3d-models/retro-kitchen-appliance-pack-2f8c2ba305e44b06afdfdd5abcefef28
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+ATLAS split the appliance groups, simplified meshes, adjusted origins, and arranged the appliances in the Orbit galley.
+
+Space asset review. Original meshes and textures, scaled for display.
+Earth — Akshat (https://sketchfab.com/shooter24994)
+https://sketchfab.com/3d-models/earth-41fc80d85dfd480281f21b74b2de2faa
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Moon — Akshat (https://sketchfab.com/shooter24994)
+https://sketchfab.com/3d-models/moon-4db2273f6dd943b8ad7fa5e3b1b2431a
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Planet Mars - NASA Mars Landing 2021 — Thomas Flynn (https://sketchfab.com/nebulousflynn)
+https://sketchfab.com/3d-models/planet-mars-nasa-mars-landing-2021-f735027736264c41b980193ee0aaf651
+CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+
+Asteroids Pack (rocky version) — SebastianSosnowski (https://sketchfab.com/SebastianSosnowski)
+https://sketchfab.com/3d-models/asteroids-pack-rocky-version-adde1ecf129e4509be8af61b84bafa85
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Orbit window: ATLAS separated and centered the ten asteroid meshes, reused the original textures, and animated selected instances. Planet meshes retain their original geometry.
+
+Need some space? — Loïc Norgeot (https://sketchfab.com/norgeotloic)
+https://sketchfab.com/3d-models/need-some-space-d6521362b37b48e3a82bce4911409303
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+ATLAS adapted the original 50,000 colored points into a surrounding 3D star field, with adjusted depth, disk thickness and independent twinkle.
+
+
+﻿海洋素材与许可  /  ATLAS · 深海共生舱 v006
+
+Clownfish, Atlantic Mackerel, Yellow Tang, Parrotfish, Lionfish, Reef Fish, Whale, Manta Ray
+作者 vinish.dev，按 Creative Commons Attribution 4.0 使用。
+https://vinish.dev/free-3d-models/sea-fish
+https://vinish.dev/free-3d-models/sea-life
+https://creativecommons.org/licenses/by/4.0/
+改动包括指定默认 glTF 场景、Godot 导入拆分、场景内尺寸与朝向、动画循环与相位、材质参数和游动路线。仅在运行时隐藏鲸喷水部件。原始 GLB 和贴图归原作者，分享项目时保留以上署名与许可。附录中的 Tevy 备选模型未放入运行工程。
+
+水纹　Clear Pool Water Ripples，Render a House，CC0 1.0。使用 2048 × 2048 OpenGL 法线图作为动态水面扰动。
+https://www.renderahouse.com/blog/free-water-texture-seamless
+海底　Coral Ground 02，Rob Tuytel / Poly Haven，CC0 1.0。使用 2048 × 2048 漫反射图为海床与礁壁提供表面细节。
+https://polyhaven.com/a/coral_ground_02
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Godot 的水面视差、渐变、光束、近景鱼补光和召回逻辑由本项目实现。下载的 Blender 示例与其他引擎着色器只作为素材参考。
+
+实时焦散改编自 Patrick Exner 等人的 Godot-RealTimeCaustics，采用 MIT 许可。
+源码版本和许可全文见 shaders/abyss_caustics_LICENSE.txt。
+https://github.com/paddy-exe/Godot-RealTimeCaustics/tree/ba43a1fe7204b22bb22392e6bc6ba6402997d53f
+房间沿用 ATLAS 模板和团队自制模型。项目模板和其他素材各按原许可使用，MIT 仅适用于对应的焦散资源。
+鱼类来自 Quaternius，装饰来自 Kenney，珊瑚礁与部分摆件来自 3D Assets，均按 CC0 获取。部分 3D Assets 模型由 AI 制作。
+https://quaternius.com/packs/animatedfish.html
+https://quaternius.com/packs/cutefish.html
+https://kenney.nl/assets/furniture-kit
+https://kenney.nl/assets/food-kit
+https://3dassets.dev/packs/underwater-reef-worlds
+https://3dassets.dev/assets/pets-and-companions-hd-aquarium-6477afe1
+https://3dassets.dev/assets/diving-and-underwater-salvage-specimen-canister-d6e9ed5c
+
+
+Godot-RealTimeCaustics
+https://github.com/paddy-exe/Godot-RealTimeCaustics/tree/ba43a1fe7204b22bb22392e6bc6ba6402997d53f
+Upstream shader port by Patrick Exner and contributors. Original shader by Alex Ameye.
+https://alexanderameye.github.io/notes/realtime-caustics/
+Source files: Assets/Shaders/Caustics.gdshader, Assets/Caustics/caustics-generator2.png,
+Assets/Caustics/luma_gradient.tres. The scene-specific adaptation adds a light mask,
+a stable time input, surface-facing attenuation, animation and controlled tint.
+
+The MIT License (MIT)
+
+Copyright (c) 2022 Patrick Exner and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+﻿本次新增的十种海洋访客及月亮水母摆件使用项目的 ImageGen 参考图和 V2Fun Pro 模型。团队在 Blender 中精简网格，保留 PBR 贴图，在 Godot 中校准朝向、改造材质并制作游动。本包还包含 vinish.dev 等创作者的既有海洋资产，详见同目录的 ocean_credits.txt。Blender 版从 Godot 房间的可见布置制作，重建了灯光、水纹与访客动画。
+
+
+﻿海洋素材与许可  /  ATLAS · 深海共生舱 v006
+
+Clownfish, Atlantic Mackerel, Yellow Tang, Parrotfish, Lionfish, Reef Fish, Whale, Manta Ray
+作者 vinish.dev，按 Creative Commons Attribution 4.0 使用。
+https://vinish.dev/free-3d-models/sea-fish
+https://vinish.dev/free-3d-models/sea-life
+https://creativecommons.org/licenses/by/4.0/
+改动包括指定默认 glTF 场景、Godot 导入拆分、场景内尺寸与朝向、动画循环与相位、材质参数和游动路线。仅在运行时隐藏鲸喷水部件。原始 GLB 和贴图归原作者，分享项目时保留以上署名与许可。附录中的 Tevy 备选模型未放入运行工程。
+
+水纹　Clear Pool Water Ripples，Render a House，CC0 1.0。使用 2048 × 2048 OpenGL 法线图作为动态水面扰动。
+https://www.renderahouse.com/blog/free-water-texture-seamless
+海底　Coral Ground 02，Rob Tuytel / Poly Haven，CC0 1.0。使用 2048 × 2048 漫反射图为海床与礁壁提供表面细节。
+https://polyhaven.com/a/coral_ground_02
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Godot 的水面视差、渐变、光束、近景鱼补光和召回逻辑由本项目实现。下载的 Blender 示例与其他引擎着色器只作为素材参考。
+
+实时焦散改编自 Patrick Exner 等人的 Godot-RealTimeCaustics，采用 MIT 许可。
+源码版本和许可全文见 shaders/abyss_caustics_LICENSE.txt。
+https://github.com/paddy-exe/Godot-RealTimeCaustics/tree/ba43a1fe7204b22bb22392e6bc6ba6402997d53f
+房间沿用 ATLAS 模板和团队自制模型。项目模板和其他素材各按原许可使用，MIT 仅适用于对应的焦散资源。
+鱼类来自 Quaternius，装饰来自 Kenney，珊瑚礁与部分摆件来自 3D Assets，均按 CC0 获取。部分 3D Assets 模型由 AI 制作。
+https://quaternius.com/packs/animatedfish.html
+https://quaternius.com/packs/cutefish.html
+https://kenney.nl/assets/furniture-kit
+https://kenney.nl/assets/food-kit
+https://3dassets.dev/packs/underwater-reef-worlds
+https://3dassets.dev/assets/pets-and-companions-hd-aquarium-6477afe1
+https://3dassets.dev/assets/diving-and-underwater-salvage-specimen-canister-d6e9ed5c
+
+
+# Spaceship COLAID1 50k
+
+作者 Jungle Jim · [Sketchfab 原作](https://sketchfab.com/3d-models/spaceship-colaid1-50k-34acc30c89364a668ab1025686a686bc) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。分发时保留署名、来源、许可链接并注明修改。
+
+## v001 · 2026-12-11
+
+原件 spaceship_colaid1_50k.glb 已归档。Blender 5.2.0 使用可调 Decimate 修改器，整船从 45,843 减至 23,838 个三角面。GLB 从 8,597,576 降至 5,757,124 字节。保留 4 张 1024 贴图与 11.65 秒变换动画，已回读模型。未接入 Godot。
+
+[Blender 过程稿](spaceship_colaid1_50k_v001.blend) · [运行模型](spaceship_colaid1_50k_v001.glb) · [灰模对照：左原件、右优化](comparison_v001.jpg)
+
+运行场景2026-12-11改用原始网格spaceship_colaid1_source.glb，修改展示比例与材质参数（法线0.35、粗糙度0.68、金属度0.20、底色乘冷灰），保留原贴图。
+
+
+# 轨道清理装备卡
+
+作者 [Andre Lages](https://sketchfab.com/lages.miguel)，[原作](https://sketchfab.com/3d-models/futuristic-rifle-414984b1edd44005b5bef53feff97227)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。来源与许可取自原始 GLB 内嵌元数据。发布衍生版本时保留署名、许可链接及修改说明。
+
+作者 [Andy B](https://sketchfab.com/disgustings) · [Sketchfab 原作](https://sketchfab.com/3d-models/futuristic-mg42-0bad9dda3bea40ebacf65e55483f1b59) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。依据下载 GLB 的 asset.extras。分发时保留作者、来源、许可链接及以下修改说明。
+
+卡面使用项目内 v001 优化模型的渲染图。Rifle 简化描边层；MG42 简化主体并缩小部分玻璃贴图。UI 截取对照图的下半幅。

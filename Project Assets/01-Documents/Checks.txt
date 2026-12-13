@@ -1,0 +1,42 @@
+ATLAS v1.0.2 / Windows x64 / Godot 4.7.2
+Headless tests
+PASS abyss_marine_visitors
+PASS abyss_merge
+PASS atmosphere
+PASS cockpit
+PASS eden_merge
+PASS garden_market
+PASS habitats
+PASS home_journey
+PASS hourglasses
+PASS memory
+PASS orbit_chairs
+PASS orbit_flight
+PASS orbit_fx
+PASS orbit_kitchen
+PASS orbit_listening_corner
+PASS orbit_magnetic_surfaces
+PASS orbit_robot
+PASS orbit_robot_idle
+PASS pause_menu
+PASS player_jump
+PASS robot_follow
+PASS room
+PASS shared_controls
+PASS sleep_pod
+PASS wrist_terminal
+25/25 checks passed
+
+Graphical test / check_orbit_cleanup.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Arc(TM) Graphics
+
+ATLAS ready: 3 rooms, journey 0/3
+PASS seat/cover gating, aim routing, hits, misses, cooldown, overheat, round completion and upgrade
+PASS saved progression, F opening, resume without duplicate rewards, room isolation
+
+Windows release startup
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Arc(TM) Graphics
+
+ATLAS ready: 3 rooms, journey 0/3

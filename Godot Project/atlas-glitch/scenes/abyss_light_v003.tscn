@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/abyss_light_v003.gd" id="1_preview"]
+[ext_resource type="PackedScene" path="res://models/abyss_layout_v001.glb" id="2_room"]
+
+[sub_resource type="Environment" id="Environment_sea"]
+background_mode = 1
+background_color = Color(0.022, 0.155, 0.24, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.53, 0.71, 1, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 2
+tonemap_exposure = 0.79
+glow_enabled = true
+glow_intensity = 0.62
+glow_strength = 0.84
+glow_hdr_threshold = 1.25
+fog_enabled = true
+fog_light_color = Color(0.095, 0.235, 0.39, 1)
+fog_density = 0.018
+
+[sub_resource type="SystemFont" id="SystemFont_hud"]
+font_names = PackedStringArray("Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC")
+
+[sub_resource type="LabelSettings" id="LabelSettings_controls"]
+font = SubResource("SystemFont_hud")
+font_size = 15
+font_color = Color(0.88, 0.97, 1, 1)
+outline_size = 5
+outline_color = Color(0, 0.055, 0.09, 0.87)
+
+[sub_resource type="LabelSettings" id="LabelSettings_prompt"]
+font = SubResource("SystemFont_hud")
+font_size = 18
+font_color = Color(1, 0.91, 0.68, 1)
+outline_size = 6
+outline_color = Color(0, 0.055, 0.09, 0.9)
+
+[node name="AbyssPearlLight" type="Node3D"]
+script = ExtResource("1_preview")
+
+[node name="Layout" parent="." instance=ExtResource("2_room")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sea")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(-0.29, 2.06, 4.15)
+rotation = Vector3(-0.0100, -0.047525, 0)
+current = true
+fov = 62.0
+near = 0.035
+far = 90.0
+
+[node name="CabinLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.55, 4.72, 0.35)
+light_color = Color(0.76, 0.8, 1, 1)
+light_energy = 2.25
+light_size = 0.36
+shadow_enabled = true
+omni_range = 8.6
+omni_attenuation = 0.78
+
+[node name="WindowLight" type="OmniLight3D" parent="."]
+position = Vector3(0.2, 3.25, -3.9)
+light_color = Color(0.29, 0.76, 0.99, 1)
+light_energy = 1.72
+omni_range = 7.15
+omni_attenuation = 0.77
+
+[node name="ReefLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.4, 6.4, -6.85)
+light_color = Color(0.61, 0.905, 1, 1)
+light_energy = 2.7
+omni_range = 10.0
+omni_attenuation = 0.7
+
+[node name="BedLight" type="OmniLight3D" parent="."]
+position = Vector3(-3.48, 2.04, 0.13)
+light_color = Color(1, 0.665, 0.4, 1)
+light_energy = 1.85
+light_specular = 0.32
+omni_range = 2.75
+omni_attenuation = 0.72
+
+[node name="DeskLight" type="OmniLight3D" parent="."]
+position = Vector3(3.22, 2.28, -0.95)
+light_color = Color(0.74, 0.58, 1, 1)
+light_energy = 1.55
+light_specular = 0.38
+omni_range = 3.26
+omni_attenuation = 0.82
+
+[node name="CoralLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.42, 0.32, 1)
+omni_range = 2.35
+omni_attenuation = 1.05
+
+[node name="JellyLight" type="OmniLight3D" parent="."]
+light_color = Color(0.58, 0.69, 1, 1)
+light_energy = 0.48
+omni_range = 1.9
+omni_attenuation = 0.55
+
+[node name="Bubbles" type="MultiMeshInstance3D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Reticle" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 10.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "·"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Prompt" type="Label" parent="HUD"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -89.0
+offset_bottom = -57.0
+mouse_filter = 2
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Label" parent="HUD"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -53.0
+offset_bottom = -14.0
+mouse_filter = 2
+text = "1 月下蓝洞    2 蓝紫荧海    C 水光    Q 抗锯齿    WASD    空格 / Ctrl    E 水母    F 投喂    H 隐藏    R 复位    Esc 释放"
+label_settings = SubResource("LabelSettings_controls")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

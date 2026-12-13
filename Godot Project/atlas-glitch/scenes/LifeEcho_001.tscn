@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/eden_life_echo.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://models/eden_life_echo_001.glb" id="2"]
+
+[sub_resource type="CylinderShape3D" id="TriggerVolume"]
+radius = 1.12
+height = 2.2
+
+[node name="LifeEcho_001" type="Area3D"]
+editor_description = "生命留影001·与树相遇"
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+input_ray_pickable = false
+script = ExtResource("1")
+figure_scene = ExtResource("2")
+motion_name = &"TreeEncounter"
+
+[node name="Approach" type="CollisionShape3D" parent="."]
+position = Vector3(-1.45, 1.1, 0.3)
+shape = SubResource("TriggerVolume")
+
+[node name="FigureAnchor" type="Node3D" parent="."]
+position = Vector3(-0.48, 0.009, 0.65)
+rotation = Vector3(0, -1.38, 0)

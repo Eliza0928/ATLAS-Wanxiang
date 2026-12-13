@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/orbit_ring_station_v002.glb" id="1_station"]
+
+[sub_resource type="Environment" id="StationEnvironment"]
+background_mode = 1
+background_color = Color(0.014, 0.02, 0.033, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.64, 0.72, 0.86, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+
+[node name="OrbitRingStationPreview" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("StationEnvironment")
+
+[node name="OrbitRingStation" parent="." instance=ExtResource("1_station")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.97752104, 0, -0.21083787, -0.05391371, 0.96675309, -0.24996356, 0.20382816, 0.2557117, 0.94502149, 55, 69, 255)
+projection = 1
+size = 186.0
+near = 0.05
+far = 1000.0
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.63688145, -0, 0.77096175, 0.49518391, 0.76645857, -0.40906497, -0.59091024, 0.64229374, 0.48814325, -115, 125, 95)
+light_color = Color(1, 0.93, 0.83, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 430.0
+
+[node name="Fill" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.84366149, 0, -0.53687549, -0.081400852, 0.98843892, 0.12791562, 0.53066863, 0.15161961, -0.83390785, 70, 20, -110)
+light_color = Color(0.67, 0.76, 1, 1)
+light_energy = 0.35

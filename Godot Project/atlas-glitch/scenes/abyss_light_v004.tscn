@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/abyss_light_v003.tscn" id="1_room"]
+[ext_resource type="Script" path="res://scripts/abyss_light_v004.gd" id="2_rose"]
+
+[node name="AbyssCoralGarden" instance=ExtResource("1_room")]
+script = ExtResource("2_rose")
+

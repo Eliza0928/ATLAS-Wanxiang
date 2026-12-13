@@ -1,0 +1,385 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Porcelain"]
+albedo_color = Color(0.66,0.69,0.73,1)
+roughness = 0.47
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.29,0.33,0.39,1)
+roughness = 0.47
+
+[sub_resource type="StandardMaterial3D" id="Seal"]
+albedo_color = Color(0.17,0.22,0.29,1)
+roughness = 0.47
+
+[sub_resource type="StandardMaterial3D" id="Bronze"]
+albedo_color = Color(0.68,0.45,0.25,1)
+roughness = 0.47
+
+[sub_resource type="StandardMaterial3D" id="Guide"]
+albedo_color = Color(0.73,0.88,0.84,1)
+roughness = 0.47
+emission_enabled = true
+emission = Color(0.25,0.55,0.52,1)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("Deck")
+size = Vector3(9.4, 0.2, 9.4)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+material = SubResource("Porcelain")
+size = Vector3(9.4, 0.2, 9.4)
+
+[sub_resource type="BoxMesh" id="WestMesh"]
+material = SubResource("Porcelain")
+size = Vector3(0.2, 6, 9)
+
+[sub_resource type="BoxMesh" id="EastMesh"]
+material = SubResource("Porcelain")
+size = Vector3(0.2, 6, 9)
+
+[sub_resource type="BoxMesh" id="SillMesh"]
+material = SubResource("Porcelain")
+size = Vector3(9.4, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="LintelMesh"]
+material = SubResource("Porcelain")
+size = Vector3(9.4, 0.4, 0.2)
+
+[sub_resource type="BoxMesh" id="LeftPierMesh"]
+material = SubResource("Porcelain")
+size = Vector3(0.5, 5.6, 0.2)
+
+[sub_resource type="BoxMesh" id="RightPierMesh"]
+material = SubResource("Porcelain")
+size = Vector3(0.5, 5.6, 0.2)
+
+[sub_resource type="BoxMesh" id="EntryWestMesh"]
+material = SubResource("Porcelain")
+size = Vector3(6.2, 6, 0.2)
+
+[sub_resource type="BoxMesh" id="EntryEastMesh"]
+material = SubResource("Porcelain")
+size = Vector3(1.7, 6, 0.2)
+
+[sub_resource type="BoxMesh" id="EntryHeaderMesh"]
+material = SubResource("Porcelain")
+size = Vector3(1.5, 3.5, 0.2)
+
+[sub_resource type="BoxMesh" id="AirlockFloorMesh"]
+material = SubResource("Deck")
+size = Vector3(1.9, 0.2, 1.15)
+
+[sub_resource type="BoxMesh" id="AirlockRoofMesh"]
+material = SubResource("Porcelain")
+size = Vector3(1.9, 0.2, 1.1)
+
+[sub_resource type="BoxMesh" id="AirlockWestMesh"]
+material = SubResource("Porcelain")
+size = Vector3(0.2, 2.5, 1.1)
+
+[sub_resource type="BoxMesh" id="AirlockEastMesh"]
+material = SubResource("Porcelain")
+size = Vector3(0.2, 2.5, 1.1)
+
+[sub_resource type="BoxMesh" id="AirlockEndMesh"]
+material = SubResource("Porcelain")
+size = Vector3(1.9, 2.5, 0.2)
+
+[sub_resource type="BoxMesh" id="WindowJamb0Mesh"]
+material = SubResource("Bronze")
+size = Vector3(0.12, 5.72, 0.045)
+
+[sub_resource type="BoxMesh" id="WindowJamb1Mesh"]
+material = SubResource("Bronze")
+size = Vector3(0.12, 5.72, 0.045)
+
+[sub_resource type="BoxMesh" id="WindowRail0Mesh"]
+material = SubResource("Bronze")
+size = Vector3(8.4, 0.12, 0.045)
+
+[sub_resource type="BoxMesh" id="WindowRail1Mesh"]
+material = SubResource("Bronze")
+size = Vector3(8.4, 0.12, 0.045)
+
+[sub_resource type="BoxMesh" id="HatchJamb0Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.11, 2.5, 0.035)
+
+[sub_resource type="BoxMesh" id="HatchJamb1Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.11, 2.5, 0.035)
+
+[sub_resource type="BoxMesh" id="HatchRailMesh"]
+material = SubResource("Guide")
+size = Vector3(1.72, 0.12, 0.035)
+
+[sub_resource type="BoxMesh" id="DeckX0Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ0Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX1Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ1Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX2Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ2Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX3Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ3Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX4Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ4Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX5Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ5Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX6Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ6Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX7Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ7Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="DeckX8Mesh"]
+material = SubResource("Seal")
+size = Vector3(0.008, 0.001, 9)
+
+[sub_resource type="BoxMesh" id="DeckZ8Mesh"]
+material = SubResource("Seal")
+size = Vector3(9, 0.001, 0.008)
+
+[sub_resource type="BoxMesh" id="CeilingLight0Mesh"]
+material = SubResource("Guide")
+size = Vector3(0.08, 0.018, 7.9)
+
+[sub_resource type="BoxMesh" id="CeilingLight1Mesh"]
+material = SubResource("Guide")
+size = Vector3(0.08, 0.018, 7.9)
+
+[node name="OpeningStudy" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("FloorMesh")
+position = Vector3(0, -0.1, 0)
+metadata/solid = true
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+mesh = SubResource("CeilingMesh")
+position = Vector3(0, 6.1, 0)
+metadata/solid = true
+
+[node name="West" type="MeshInstance3D" parent="."]
+mesh = SubResource("WestMesh")
+position = Vector3(-4.6, 3, 0)
+metadata/solid = true
+
+[node name="East" type="MeshInstance3D" parent="."]
+mesh = SubResource("EastMesh")
+position = Vector3(4.6, 3, 0)
+metadata/solid = true
+
+[node name="Sill" type="MeshInstance3D" parent="."]
+mesh = SubResource("SillMesh")
+position = Vector3(0, -0.1, -4.6)
+metadata/solid = true
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+mesh = SubResource("LintelMesh")
+position = Vector3(0, 5.8, -4.6)
+metadata/solid = true
+
+[node name="LeftPier" type="MeshInstance3D" parent="."]
+mesh = SubResource("LeftPierMesh")
+position = Vector3(-4.45, 2.8, -4.6)
+metadata/solid = true
+
+[node name="RightPier" type="MeshInstance3D" parent="."]
+mesh = SubResource("RightPierMesh")
+position = Vector3(4.45, 2.8, -4.6)
+metadata/solid = true
+
+[node name="EntryWest" type="MeshInstance3D" parent="."]
+mesh = SubResource("EntryWestMesh")
+position = Vector3(-1.6, 3, 4.6)
+metadata/solid = true
+
+[node name="EntryEast" type="MeshInstance3D" parent="."]
+mesh = SubResource("EntryEastMesh")
+position = Vector3(3.85, 3, 4.6)
+metadata/solid = true
+
+[node name="EntryHeader" type="MeshInstance3D" parent="."]
+mesh = SubResource("EntryHeaderMesh")
+position = Vector3(2.25, 4.25, 4.6)
+metadata/solid = true
+
+[node name="AirlockFloor" type="MeshInstance3D" parent="."]
+mesh = SubResource("AirlockFloorMesh")
+position = Vector3(2.25, -0.1, 5.27)
+metadata/solid = true
+
+[node name="AirlockRoof" type="MeshInstance3D" parent="."]
+mesh = SubResource("AirlockRoofMesh")
+position = Vector3(2.25, 2.6, 5.24)
+metadata/solid = true
+
+[node name="AirlockWest" type="MeshInstance3D" parent="."]
+mesh = SubResource("AirlockWestMesh")
+position = Vector3(1.4, 1.25, 5.24)
+metadata/solid = true
+
+[node name="AirlockEast" type="MeshInstance3D" parent="."]
+mesh = SubResource("AirlockEastMesh")
+position = Vector3(3.1, 1.25, 5.24)
+metadata/solid = true
+
+[node name="AirlockEnd" type="MeshInstance3D" parent="."]
+mesh = SubResource("AirlockEndMesh")
+position = Vector3(2.25, 1.25, 5.8)
+metadata/solid = true
+
+[node name="WindowJamb0" type="MeshInstance3D" parent="."]
+mesh = SubResource("WindowJamb0Mesh")
+position = Vector3(-4.26, 2.8, -4.495)
+
+[node name="WindowJamb1" type="MeshInstance3D" parent="."]
+mesh = SubResource("WindowJamb1Mesh")
+position = Vector3(4.26, 2.8, -4.495)
+
+[node name="WindowRail0" type="MeshInstance3D" parent="."]
+mesh = SubResource("WindowRail0Mesh")
+position = Vector3(0, -0.06, -4.495)
+
+[node name="WindowRail1" type="MeshInstance3D" parent="."]
+mesh = SubResource("WindowRail1Mesh")
+position = Vector3(0, 5.66, -4.495)
+
+[node name="HatchJamb0" type="MeshInstance3D" parent="."]
+mesh = SubResource("HatchJamb0Mesh")
+position = Vector3(1.445, 1.25, 4.5)
+
+[node name="HatchJamb1" type="MeshInstance3D" parent="."]
+mesh = SubResource("HatchJamb1Mesh")
+position = Vector3(3.055, 1.25, 4.5)
+
+[node name="HatchRail" type="MeshInstance3D" parent="."]
+mesh = SubResource("HatchRailMesh")
+position = Vector3(2.25, 2.56, 4.5)
+
+[node name="DeckX0" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX0Mesh")
+position = Vector3(-4, 0.0005, 0)
+
+[node name="DeckZ0" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ0Mesh")
+position = Vector3(0, 0.0005, -4)
+
+[node name="DeckX1" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX1Mesh")
+position = Vector3(-3, 0.0005, 0)
+
+[node name="DeckZ1" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ1Mesh")
+position = Vector3(0, 0.0005, -3)
+
+[node name="DeckX2" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX2Mesh")
+position = Vector3(-2, 0.0005, 0)
+
+[node name="DeckZ2" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ2Mesh")
+position = Vector3(0, 0.0005, -2)
+
+[node name="DeckX3" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX3Mesh")
+position = Vector3(-1, 0.0005, 0)
+
+[node name="DeckZ3" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ3Mesh")
+position = Vector3(0, 0.0005, -1)
+
+[node name="DeckX4" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX4Mesh")
+position = Vector3(0, 0.0005, 0)
+
+[node name="DeckZ4" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ4Mesh")
+position = Vector3(0, 0.0005, 0)
+
+[node name="DeckX5" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX5Mesh")
+position = Vector3(1, 0.0005, 0)
+
+[node name="DeckZ5" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ5Mesh")
+position = Vector3(0, 0.0005, 1)
+
+[node name="DeckX6" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX6Mesh")
+position = Vector3(2, 0.0005, 0)
+
+[node name="DeckZ6" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ6Mesh")
+position = Vector3(0, 0.0005, 2)
+
+[node name="DeckX7" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX7Mesh")
+position = Vector3(3, 0.0005, 0)
+
+[node name="DeckZ7" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ7Mesh")
+position = Vector3(0, 0.0005, 3)
+
+[node name="DeckX8" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckX8Mesh")
+position = Vector3(4, 0.0005, 0)
+
+[node name="DeckZ8" type="MeshInstance3D" parent="."]
+mesh = SubResource("DeckZ8Mesh")
+position = Vector3(0, 0.0005, 4)
+
+[node name="CeilingLight0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CeilingLight0Mesh")
+position = Vector3(-3.3, 5.99, 0)
+
+[node name="CeilingLight1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CeilingLight1Mesh")
+position = Vector3(3.3, 5.99, 0)
