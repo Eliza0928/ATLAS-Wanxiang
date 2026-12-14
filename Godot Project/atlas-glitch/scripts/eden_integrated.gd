@@ -13,6 +13,7 @@ var collision_meshes := 0
 var weather
 var life
 var hourglass
+var desk_curios
 var windchime
 var soundscape
 var breeze
@@ -28,6 +29,10 @@ func _ready():
 	add_room_collisions()
 	refine_materials()
 	lighting()
+	desk_curios = preload("res://scripts/atlas_eden_curios.gd").new()
+	desk_curios.name = "DeskCurios"
+	add_child(desk_curios)
+	desk_curios.setup(self)
 	life = LIFE.new()
 	add_child(life)
 	life.setup(room)

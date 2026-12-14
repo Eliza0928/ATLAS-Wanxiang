@@ -1,10 +1,26 @@
 extends "res://scripts/abyss_journal_v011.gd"
 signal feeder_used
+var window_rays: ShaderMaterial
 
 ## Main game owns camera, locomotion, pickup, room switching and interaction.
 func _ready():
 	super._ready()
 	_enter_daily()
+	# Add the window scatter after the gallery lights and reef exist. Its depth
+	# cap keeps the rays behind opaque foreground details, even from a chair.
+	var pane := MeshInstance3D.new()
+	pane.name = "WindowRays"
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2.,2.)
+	pane.mesh = quad
+	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pane.extra_cull_margin = 24.
+	window_rays = ShaderMaterial.new()
+	window_rays.shader = preload("res://shaders/abyss_window_veil_v014.gdshader")
+	window_rays.render_priority = -1
+	pane.material_override = window_rays
+	add_child(pane)
+	update_water(0.0)
 	touring = false
 	$Camera3D.current = false
 	camera = host.camera
@@ -22,6 +38,14 @@ func set_look(mode: int) -> void:
 	# The base scenes also call set_look while building their lights in _ready().
 	if host and $WorldEnvironment.has_meta("sea_environment"):
 		preload("res://scripts/abyss_atmosphere.gd").apply_palette(host)
+
+func update_water(delta: float) -> void:
+	super.update_water(delta)
+	# This clock advances both in free movement and while observing from a seat.
+	if window_rays:
+		window_rays.set_shader_parameter("seconds",t)
+		window_rays.set_shader_parameter("violet",float(mood))
+		giants.light_surface(self)
 
 func _physics_process(delta):
 	if host.world != 0: return

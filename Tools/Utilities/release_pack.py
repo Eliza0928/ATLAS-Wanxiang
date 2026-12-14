@@ -106,17 +106,42 @@ def restore(setup, seven_zip):
 
 def studio_files():
     # Use the exact import outputs declared by Godot, never stale cache matches.
-    for model in ("abyss_return_lamp_v001", "abyss_scallop_cup_v001"):
+    for model in ("abyss_return_lamp_v001", "abyss_scallop_cup_v001",
+                  "abyss_tide_radio_v001", "abyss_water_samples_v001", "abyss_sea_fan_v001",
+                  "eden_firefly_bloom_v001", "eden_weather_orb_v001",
+                  "abyss_humpback_v001", "abyss_canopy_v001", "abyss_window_trim_v001",
+                  "abyss_gill_cover_v001", "abyss_hourglass_v001", "abyss_feeder_dial_v001",
+                  "abyss_eelgrass_v001", "abyss_shell_pull_v001", "abyss_fish_press_v001"):
         files = sorted((GAME / "models").glob(model + "*.import"))
         if len(files) != 3:
             raise ValueError(f"Import {model} and its two textures with Godot 4.7.2 first")
-        for file in files:
-            text = file.read_text(encoding="utf-8")
-            paths = re.findall(r'^path(?:\.\w+)?="res://(\.godot/imported/[^"]+)"', text, re.M)
-            uid = re.search(r'^uid="(uid://\w+)"', text, re.M)
-            if not paths or not uid:
-                raise ValueError(f"Invalid Godot import file {file}")
-            yield file.relative_to(GAME).as_posix(), paths, uid[1]
+        yield from imported_resources(files)
+    shell = sorted((GAME / "models").glob("lambis_shell_2k_v001*.import"))
+    if len(shell) != 4:
+        raise ValueError("Import the shell and its three PBR maps first")
+    yield from imported_resources(shell)
+    for slug in ("orbit_beacon", "abyss_butter_fold", "eden_osmanthus_pot", "eden_osmanthus_cup",
+                 "eden_rain_spring", "abyss_nacre_valve", "orbit_floor", "orbit_wall"):
+        items = sorted((GAME / "models").glob(slug+"_v001*.import"))
+        if len(items) != 3:
+            raise ValueError(f"Import {slug} and its two textures before packaging")
+        yield from imported_resources(items)
+    # These three GLBs contain material colours, with no external maps.
+    names = ("five_arm_starfish_7028", "giant_clam_7022", "tall_tube_sponge_cluster_7017")
+    yield from imported_resources(GAME / f"models/reef_{name}_v001.glb.import" for name in names)
+    maps = ("terlenka_nor_gl", "terlenka_rough", "book_pattern_nor_gl", "book_pattern_rough",
+            "oak_veneer_01_diff", "oak_veneer_01_nor_gl", "oak_veneer_01_rough")
+    yield from imported_resources(GAME / f"textures/{name}_1k.jpg.import" for name in maps)
+
+
+def imported_resources(files):
+    for file in files:
+        text = file.read_text(encoding="utf-8")
+        paths = re.findall(r'^path(?:\.\w+)?="res://(\.godot/imported/[^"]+)"', text, re.M)
+        uid = re.search(r'^uid="(uid://\w+)"', text, re.M)
+        if not paths or not uid:
+            raise ValueError(f"Invalid Godot import file {file}")
+        yield file.relative_to(GAME).as_posix(), paths, uid[1]
 
 
 def game_files():
@@ -143,8 +168,8 @@ def game_files():
             yield file.relative_to(GAME).as_posix(), file.read_bytes()
 
 
-def build(template):
-    target = ROOT / "Build/ATLAS-Residents"
+def build(template, target=None):
+    target = target or ROOT / "Build/ATLAS-Station"
     target.mkdir(parents=True, exist_ok=True)
     write_pack(target / "ATLAS.pck", game_files())
     shutil.copyfile(template, target / "ATLAS.exe")
@@ -157,10 +182,11 @@ if __name__ == "__main__":
     parser.add_argument("--setup", type=Path, help="Original ATLAS Windows installer")
     parser.add_argument("--seven-zip", default="7z")
     parser.add_argument("--template", type=Path, help="Godot 4.7.2 windows_release_x86_64.exe")
+    parser.add_argument("--output", type=Path, help="Separate Windows game folder for this build")
     args = parser.parse_args()
     if args.setup:
         restore(args.setup, args.seven_zip)
     if args.template:
-        build(args.template)
+        build(args.template, args.output)
     if not (args.template or args.setup):
         parser.error("Provide --setup or --template")

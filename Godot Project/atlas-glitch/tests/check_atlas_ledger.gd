@@ -85,6 +85,7 @@ func _run() -> void:
 		reopened.time += 20
 		check(reopened.earn("garden") == "", "repeat task %d" % i)
 	check(reopened.task_wait() == -1 and not reopened.earn("garden").is_empty() and reopened.level(2) == 5, "daily cap and max level")
+	_check_room_jobs()
 	var designs := TestLedger.new()
 	check(designs.open(path + ".glazes") == "", "open separate progression profile")
 	check(designs.earn_activity(1) == "" and designs.profiles[0].coins == 135 and designs.profiles[1].coins == 120, "native visitor earns in own wallet")
@@ -131,11 +132,68 @@ func _run() -> void:
 	snapshot.profiles[0].coins += 1
 	_write(JSON.stringify(snapshot))
 	check(recovered.open(path) != "" and recovered.profiles[0].coins == 150, "reject invented balance, keep last good state")
-	for suffix in ["", ".bak", ".tmp", ".bak.tmp", ".glazes", ".glazes.bak"]:
+	for suffix in ["", ".bak", ".tmp", ".bak.tmp", ".glazes", ".glazes.bak", ".rooms", ".rooms.bak"]:
 		if FileAccess.file_exists(path + suffix):
 			DirAccess.remove_absolute(path + suffix)
 	print("AGENT_RESULT ", JSON.stringify({"success": errors.is_empty(), "count": checks, "errors": errors}))
 	quit(0 if errors.is_empty() else 1)
+
+
+func _check_room_jobs() -> void:
+	# Start with a pre-upgrade profile that reached today's arcade limit.
+	var file := path + ".rooms"
+	var old: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for person in old.profiles:
+		person.erase("room_jobs")
+	_write(JSON.stringify(old), file)
+	var bank := TestLedger.new()
+	check(bank.open(file) == "" and bank.active == 2 and bank.task_wait() == -1, "old profile opens at daily limit")
+	var before: int = bank.profiles[2].coins
+	var tasks: int = bank.profiles[2].tasks
+	var xp: int = bank.profiles[2].xp
+	check(bank.record_discovery(3, "a") != "" and bank.record_clean(-1, 0) != "", "reject invalid rooms")
+	check(bank.record_discovery(0, "") != "" and bank.record_discovery(0, "../../") != "", "reject bad target IDs")
+	check(bank.record_clean(0, -1) != "" and bank.record_clean(0, 3) != "", "reject invalid dust")
+	check(bank.record_discovery(1, "item_4") == "" and bank.record_clean(1, 2) == "", "legacy profile accepts progress")
+	check(bank.record_discovery(1, "item_4") == "" and bank.record_clean(1, 2) == "", "repeat taps allowed")
+	var found := bank.discoveries(1)
+	found.clear()
+	check(bank.discoveries(1) == ["item_4"] and bank.cleaned(1) == [2], "one mark each and readers have a copy")
+	check(bank.record_discovery(0, "item_4") == "" and bank.record_clean(0, 2) == "", "same targets in another room")
+	check(bank.record_discovery(1, "window") == "" and bank.record_clean(1, 0) == "", "second marks")
+	check(bank.profiles[2].coins == before and bank.profiles[2].xp == xp, "no partial payment")
+	check(bank.switch_user(1) == "" and bank.discoveries(1).is_empty() and bank.cleaned(1).is_empty(), "independent residents")
+	check(bank.record_clean(1, 1) == "" and bank.switch_user(2) == "", "host can clean independently")
+	var saved := TestLedger.new()
+	check(saved.open(file) == "" and saved.cleaned(1) == [2, 0] and saved.discoveries(1) == ["item_4", "window"], "reopen midway")
+	saved.simulate_full_disk = true
+	check(saved.record_clean(1, 1) != "" and saved.cleaned(1) == [2, 0] and saved.profiles[2].coins == before, "failed final tap rolls back")
+	saved.simulate_full_disk = false
+	check(saved.record_clean(1, 1) == "" and saved.profiles[2].coins == before + 18, "visitor receives cleaning payout")
+	check(saved.record_discovery(1, "cup") == "" and saved.profiles[2].coins == before + 30, "visitor receives discovery payout")
+	var p: Dictionary = saved.profiles[2]
+	check("探索 · 轨道观星站" in p.history[0] and "打扫 · 轨道观星站" in p.history[1], "room-specific wallet entries")
+	check(p.tasks == tasks + 2 and p.xp == xp + 20 and saved.task_wait() == -1 and p.tasks_today == 12, "lifetime tasks independent of daily arcade limit")
+	check(saved.cleaned(0) == [2] and saved.discoveries(0) == ["item_4"], "rooms accumulate independently")
+	check(saved.record_discovery(1, "extra") == "" and saved.record_clean(1, 0) == "" and saved.profiles[2].coins == before + 30, "completed jobs cannot pay again")
+	check(bank.open(file) == "" and bank.cleaned(1).size() == 3 and bank.discoveries(1).size() == 3, "reopen after both payments")
+	bank.day = "2026-12-14"
+	check(bank.discoveries(1).is_empty() and bank.cleaned(0).is_empty(), "fresh day visible before first tap")
+	check(bank.record_discovery(1, "cup") == "" and bank.discoveries(1) == ["cup"] and bank.cleaned(1).is_empty(), "daily reset and new mark are atomic")
+	check(bank.record_discovery(1, "window") == "" and bank.record_discovery(1, "item_4") == "" and bank.profiles[2].coins == before + 42, "earn again next day")
+	check(bank.switch_user(0) == "" and bank.earn("observe") == "" and bank.task_wait() == 20, "start normal cooldown")
+	for i in 3:
+		check(bank.record_clean(2, i) == "", "clean during cooldown %d" % i)
+	check(bank.task_wait() == 20 and bank.profiles[0].room_jobs.cleaned == 1 and bank.profiles[0].tasks_today == 1, "cooldown unaffected")
+	var snapshot: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(file))
+	DirAccess.remove_absolute(file + ".bak")
+	for change in [{"found": [[], ["cup", "cup"], []]}, {"swept": [[], [], [1.5]]},
+			{"swept": [[], [], [0, 2, 3]]}, {"found": [[], [], ["?"]]}, {"found": []},
+			{"cleaned": 0}, {"explored": 1}, {"cleaned": -1}]:
+		var invalid := snapshot.duplicate(true)
+		invalid.profiles[0].room_jobs.merge(change, true)
+		_write(JSON.stringify(invalid), file)
+		check(bank.open(file) != "", "invalid room job data " + JSON.stringify(change))
 
 
 func _write(contents: String, output := "") -> void:

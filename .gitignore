@@ -18,3 +18,6 @@ override.cfg
 .local/
 Build/
 Previews/
+# Local original high-poly models and reference images. Game files are in models/.
+/Project Assets/03-3D-Assets/*/*_input_v001.png
+/Project Assets/03-3D-Assets/*/*_v001.glb

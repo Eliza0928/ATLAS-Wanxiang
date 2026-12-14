@@ -5,18 +5,34 @@
 <p align="center">单人 3D 空间探索与造物　·　三位本地居民　·　Windows x64　·　Godot 4.7.2</p>
 
 <p align="center">
-  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-residents/ATLAS-Residents-Lite-Windows-x64.zip"><strong>下载轻量试玩版 · 180 MB</strong></a>　·
-  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-residents/ATLAS-Residents-Windows-x64.zip">原画质版 · 445 MB</a>　·
-  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/tag/v1.0.2-residents">三居民版说明</a>　·
+  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-station/ATLAS-Station-Windows-x64.zip"><strong>下载「星舱与桂雨」 · 631 MB</strong></a>　·
+  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/tag/v1.0.2-station">版本说明</a>　·
   <a href="Play.txt">操作指南</a>　·
-  <a href="#godot">运行源码</a>
+  <a href="#godot">运行源码</a>　·
+  <a href="https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-residents/ATLAS-Residents-Lite-Windows-x64.zip">上一版轻量试玩 · 180 MB</a>
 </p>
 
-![深海共生舱实机画面。鲸从贝壳床旁的景观窗前游过，发光水母悬在沙漏前。](Previews/Atmosphere/After/abyss.png)
+![从观星站望向极光，铜色螺旋嵌线从防滑踏板间穿过，能源灯在舷窗旁亮起。](Previews/Station/Room.png)
 
-你可以在海底醒来，在近地轨道上倒着走路，傍晚回到云层之上的花园，把一只茶杯摆到树下的书桌上。现在，你还能把自己做的灯送给邻居。下一次登上观星站时，窗边亮着的也许就是它。
+你可以在海底醒来，在近地轨道上倒着走路，傍晚回到云层之上的花园，把一只茶杯摆到树下的书桌上。你还可以把自己做的灯送给邻居。下一次登上观星站时，窗边亮着的也许就是它。
 
-**第一次试玩**　下载轻量版，完整解压后双击 `ATLAS.exe`。进入观星站后按 <kbd>Home</kbd> 回到 Luna 的深海居所，按 <kbd>O</kbd> 打开造物工作室。
+**第一次试玩**　完整解压「星舱与桂雨」，双击 `ATLAS.exe`。按 **WASD** 走到舷窗前，沿着地面的铜色弧线找一盏暖黄的灯。按 **Y** 近看摆件，按 **Esc** 返回。按 **Home** 回到 Luna 的深海居所，按 **O** 打开造物工作室。
+
+## 星舱与桂雨　｜　从观星站到茶席
+
+| ![花园茶席上的桂花青瓷壶倾斜倒茶](Previews/Station/Pour.png) | ![深海研究桌上打开的珠母贝与珍珠](Previews/Station/Pearl.png) |
+|:---:|:---:|
+| 云端花园 · 点一下青瓷壶，给自己倒杯茶 | 深海共生舱 · 点开珠母贝，看珍珠从贝壳里升起 |
+
+- **轨道观星站**　64 块防滑踏板沿着铜线铺开，星图两侧亮起细长的槽灯。试着按 **G** 改变重力，换个方向看这间房。
+- **云端花园**　长按 **Tab**，按 **3** 后松开 **Tab**。按 **Y** 近看茶席，点一下接雨叶泉，看水滴从叶尖落进池中。
+- **深海共生舱**　长按 **Tab**，按 **1** 后松开 **Tab**。在床边咖啡旁找一只可颂，再到研究桌边给海洋访客印一张明信片。
+
+[地板与舱壁前后对照](Previews/Station/Cabin.png)　·　[六件摆件前后对照](Previews/Station/Objects.png)　·　[测试记录](Previews/Station/Checks.md)
+
+下载源码后，用浏览器打开 `Previews/Station/index.html`，可拖动分隔线查看 15 组同机位画面。六件摆件和两组舱体纹理含 V2Fun AI 生成内容，制作与署名见 [Credits.txt](Credits.txt)。
+
+![深海共生舱早期实机画面。鲸从贝壳床旁的景观窗前游过，发光水母悬在沙漏前。](Previews/Atmosphere/After/abyss.png)
 
 ## 三居民版　｜　一盏灯的旅行
 
@@ -79,7 +95,9 @@
 
 ## 开始试玩
 
-推荐下载 **[Windows 轻量试玩版 · 180 MB](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-residents/ATLAS-Residents-Lite-Windows-x64.zip)**。轻量版保留三间居所、造物、交易和邻里互动，精简部分模型和贴图，下载量减少约 60%。拍摄近景或录制宣传片可选[原画质版 · 445 MB](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-residents/ATLAS-Residents-Windows-x64.zip)。两版使用同一份本地存档，可用 [SHA-256 清单](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-residents/SHA256-Residents.txt) 核对下载。
+下载 **[星舱与桂雨 · Windows x64（631 MB）](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-station/ATLAS-Station-Windows-x64.zip)**，可用 [SHA-256 校验文件](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-station/ATLAS-Station-Windows-x64.sha256) 核对下载。
+
+带宽有限可以先试 [上一版 · 三居民轻量包（180 MB）](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2-residents/ATLAS-Residents-Lite-Windows-x64.zip)。它保留三间居所、造物、交易和拜访，不含本次场景与摆件更新。两个版本共用本地存档。
 
 1. 在 Windows 64 位电脑上完整解压 ZIP，双击 `ATLAS.exe`。请把 `ATLAS.pck` 留在同一文件夹。无需登录，也不用安装 Godot。
 2. 用 **WASD** 移动、鼠标环顾、**F** 交互、**V** 切换视角。按 **F1** 重新查看操作提示，按 **Esc** 关闭面板或暂停。
@@ -89,21 +107,21 @@
 
 ## 运行 Godot 工程
 
-1. [下载三居民版源码](https://github.com/Eliza0928/ATLAS-Wanxiang/archive/refs/tags/v1.0.2-residents.zip) 并解压，或克隆本仓库并切换到 `v1.0.2-residents` 标签。
-2. 下载上方的**原画质版** ZIP，放进源码根目录下的 `Build` 文件夹（没有就新建），保留压缩包原名。用 Python 3.11 或更高版本在源码根目录执行下面的命令。工具会校验 SHA-256 并恢复 `release_assets.pck`，无需运行游戏程序。
+1. [下载星舱与桂雨源码](https://github.com/Eliza0928/ATLAS-Wanxiang/archive/refs/tags/v1.0.2-station.zip) 并解压，或克隆本仓库并切换到 `v1.0.2-station` 标签。
+2. 把上面的 **631 MB Windows ZIP** 放进源码根目录下的 `Build` 文件夹，保留压缩包原名。用 Python 3.11 或更高版本在源码根目录执行下面的命令。工具会校验 ZIP 并恢复 `release_assets.pck`，无需运行游戏程序。
 
 ```powershell
-python Tools/Utilities/restore_residents.py
+python Tools/Utilities/restore_station.py
 ```
 
 3. 用 Godot 4.7.2 打开 [project.godot](<Godot Project/atlas-glitch/project.godot>)，等首次导入完成后按 **F5**。
 
-如果已有 [v1.0.2 工程包](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/download/v1.0.2/ATLAS-v1.0.2-Project.zip)，也可直接把其中的 `release_assets.pck` 复制到新源码的 `Godot Project/atlas-glitch/`，跳过第 2 步。运行时由 ReleaseAssets 挂载这些资源。脚本、着色器、场景和新增的回游灯、贝瓷杯均可编辑。部分旧模型和贴图仅有运行资源，若旧场景提示缺少依赖，请勿覆盖保存。
+如果已从三居民版恢复过基础资源，可直接将原来的 `release_assets.pck` 复制到 `Godot Project/atlas-glitch/`。再次运行恢复工具即可验证。旧场景的部分模型和贴图仅有运行资源，请勿覆盖保存提示缺少依赖的场景。
 
 <details>
 <summary><strong>验证、重新打包与画面对照</strong></summary>
 
-以下命令从源码根目录执行。将工具路径替换为本机安装位置，打包时使用 Godot 4.7.2 官方 Windows x64 导出模板。输出目录为 `Build/ATLAS-Residents`。
+以下命令从源码根目录执行。将工具路径替换为本机安装位置，打包时使用 Godot 4.7.2 官方 Windows x64 导出模板。输出目录为 `Build/ATLAS-Station`。
 
 ```powershell
 godot --headless --path "Godot Project/atlas-glitch" --import
@@ -112,15 +130,15 @@ python Tools/Utilities/asset_registry.py
 python Tools/Utilities/release_pack.py --template "windows_release_x86_64.exe"
 ```
 
-- **验证环境**为 Windows x64、Godot 4.7.2、Forward+、D3D12。测试使用独立临时存档。省略 `--display` 可跳过驾驶舱图形测试。详见[测试记录](<Project Assets/01-Documents/Checks.txt>)。
-- **实机画面**中的造物、交易、拜访来自三居民版。三间居所的无界面截图来自 v1.0.2。下载源码后，用浏览器打开 [Previews/Atmosphere/Compare.html](Previews/Atmosphere/Compare.html)，拖动分隔线查看 v1.0.1 与 v1.0.2 同机位对照。
+- **验证环境**为 Windows x64、Godot 4.7.2、Forward+、D3D12。测试使用独立临时存档。省略 `--display` 可跳过驾驶舱图形测试。详见[测试记录](Previews/Station/Checks.md)。
+- **实机画面**中，开篇三张截图来自「星舱与桂雨」。造物、交易、拜访来自三居民版。玩法分区的无界面截图来自 v1.0.2。下载源码后，用浏览器打开 [Previews/Atmosphere/Compare.html](Previews/Atmosphere/Compare.html)，拖动分隔线查看 v1.0.1 与 v1.0.2 同机位对照。
 
 </details>
 
 <details>
-<summary><strong>制作轻量试玩包</strong></summary>
+<summary><strong>复现上一版轻量试玩包</strong></summary>
 
-[轻量版打包工具](Tools/Utilities/lite_pack.py) 读取本次发布的原画质 Windows ZIP，在临时目录内处理资源。请准备 Python 3.11 或更高版本、`zstandard==0.26.0` 和 Godot 4.7.2 console 版。输出目录若有同名文件请另选目录。
+[轻量版打包工具](Tools/Utilities/lite_pack.py) 读取[三居民旧版](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/tag/v1.0.2-residents)的原画质 Windows ZIP（445 MB），在临时目录内处理资源。请准备 Python 3.11 或更高版本、`zstandard==0.26.0` 和 Godot 4.7.2 console 版。输出目录若有同名文件请另选目录。
 
 ```powershell
 python Tools/Utilities/lite_pack.py --source "Build/ATLAS-Residents-Windows-x64.zip" --godot "Godot_v4.7.2-stable_win64_console.exe" --output "Build"
@@ -132,6 +150,6 @@ python Tools/Utilities/lite_pack.py --source "Build/ATLAS-Residents-Windows-x64.
 
 ## 版本与署名
 
-本仓库由 **Eliza0928** 整理，基于 ATLAS 团队的 [v1.0.0 黑客松参赛作品](https://github.com/Parker-7/Atlas-Glitch/releases/tag/v1.0.0) 继续制作。v1.0.1 加入居所漫游与三境纪念章，[v1.0.2](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/tag/v1.0.2) 更新极光、水下光纹、花簇、天气光照和选房实景。三居民版在此基础上加入造物、交易与串门。工程内部名称沿用 Atlas Glitch。
+本仓库由 **Eliza0928** 整理，基于 ATLAS 团队的 [v1.0.0 黑客松参赛作品](https://github.com/Parker-7/Atlas-Glitch/releases/tag/v1.0.0) 继续制作。v1.0.1 加入居所漫游与三境纪念章，[v1.0.2](https://github.com/Eliza0928/ATLAS-Wanxiang/releases/tag/v1.0.2) 更新极光、水下光纹、花簇、天气光照和选房实景。三居民版在此基础上加入造物、交易与串门。「星舱与桂雨」延续鲸影回游、观鱼与插画日记，更新了观星站和三间房的互动摆件。工程内部名称沿用 Atlas Glitch。
 
 [版本变更](CHANGELOG.md)　·　[制作记录与美术参考](<Project Assets/01-Documents/Production.md>)　·　[素材作者与授权](Credits.txt)

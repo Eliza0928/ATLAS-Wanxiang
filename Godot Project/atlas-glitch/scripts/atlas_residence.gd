@@ -116,6 +116,15 @@ func refresh(items: Array) -> void:
 		_pedestal = null
 
 
+func placed_objects() -> Array[Dictionary]:
+	var placed: Array[Dictionary] = []
+	for id: int in _displays:
+		var node: Node3D = _displays[id]
+		var spot := int(node.get_meta("spot"))
+		placed.append({"id": "item_%d" % id, "item": id, "prop": node, "point": _target(spot), "span": SPANS[who][spot]})
+	return placed
+
+
 func _target(spot: int) -> Vector3:
 	for prop: Node3D in _displays.values():
 		if prop.get_meta("spot") == spot:

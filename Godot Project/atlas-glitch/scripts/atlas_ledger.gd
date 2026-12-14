@@ -14,6 +14,9 @@ const TASK_TITLES := ["深海观察", "轨道任务", "花园探索"]
 const TASK_REWARD := 15
 const TASK_WAIT := 20
 const TASK_LIMIT := 12
+const ROOM_GOAL := 3
+const DISCOVERY_REWARD := 12
+const CLEAN_REWARD := 18
 const STAY_REWARD := 10
 const STAY_LIMIT := 8
 const MAX_PRICE := 9999
@@ -49,6 +52,7 @@ func _initial_data() -> Dictionary:
 			"coins": INITIAL_COINS, "history": [], "mail": [], "visits": 0,
 			"minutes": 0, "xp": 0, "day": "", "next_task": 0,
 			"tasks_today": 0, "stays_today": 0, "tasks": 0, "stays": 0,
+			"room_jobs": _new_jobs(),
 		})
 	var objects := []
 	for kind in STARTERS.size():
@@ -113,12 +117,80 @@ func _now() -> int:
 	return int(Time.get_unix_time_from_system())
 
 
+func _new_jobs() -> Dictionary:
+	return {"explored": 0, "cleaned": 0, "found": [[], [], []], "swept": [[], [], []]}
+
+
 func _roll_day(person: Dictionary) -> void:
 	var today := _today()
 	if person.day < today:
 		person.day = today
 		person.tasks_today = 0
 		person.stays_today = 0
+		for room in PEOPLE.size():
+			person.room_jobs.found[room].clear()
+			person.room_jobs.swept[room].clear()
+
+
+func discoveries(room: int) -> Array:
+	return _progress(room, "found")
+
+
+func cleaned(room: int) -> Array:
+	return _progress(room, "swept")
+
+
+func _progress(room: int, key: String) -> Array:
+	var person: Dictionary = profiles[active]
+	# Reading a fresh day must not mutate the saved snapshot. The next write
+	# clears every room in one transaction, just like the existing daily limits.
+	if not _resident(room) or person.day < _today():
+		return []
+	return person.room_jobs[key][room].duplicate()
+
+
+func _valid_target(target: String) -> bool:
+	if target.is_empty() or target.length() > 64:
+		return false
+	for ch in target:
+		if ch not in "abcdefghijklmnopqrstuvwxyz0123456789_":
+			return false
+	return true
+
+
+func record_discovery(room: int, target: String) -> String:
+	if not _valid_target(target):
+		return "找不到这件摆件"
+	return _mark_room(room, "found", target)
+
+
+func record_clean(room: int, spot: int) -> String:
+	if spot < 0 or spot >= ROOM_GOAL:
+		return "找不到这处灰尘"
+	return _mark_room(room, "swept", spot)
+
+
+func _mark_room(room: int, key: String, target: Variant) -> String:
+	if not _resident(room):
+		return "找不到这间居所"
+	var next := _data.duplicate(true)
+	var person: Dictionary = next.profiles[active]
+	_roll_day(person)
+	var marks: Array = person.room_jobs[key][room]
+	if target in marks or marks.size() >= ROOM_GOAL:
+		return ""
+	marks.append(target)
+	if marks.size() == ROOM_GOAL:
+		# Daily room jobs count towards lifetime tasks, not the arcade limit.
+		person.tasks += 1
+		person.xp += 10
+		if key == "found":
+			person.room_jobs.explored += 1
+			_credit(person, DISCOVERY_REWARD, "探索 · " + PEOPLE[room].room)
+		else:
+			person.room_jobs.cleaned += 1
+			_credit(person, CLEAN_REWARD, "打扫 · " + PEOPLE[room].room)
+	return _commit(next)
 
 
 func task_wait() -> int:
@@ -393,6 +465,45 @@ func _integers(record: Dictionary, fields: Dictionary) -> bool:
 	return true
 
 
+func _valid_jobs(person: Dictionary) -> bool:
+	# Old v1 snapshots have no room jobs. Migrate in memory before comparing
+	# the on-disk revision so an existing player can still save their first tap.
+	if not person.has("room_jobs"):
+		person.room_jobs = _new_jobs()
+	if not person.room_jobs is Dictionary:
+		return false
+	var jobs: Dictionary = person.room_jobs
+	if not _integers(jobs, {"explored": person.tasks, "cleaned": person.tasks}):
+		return false
+	for key in ["found", "swept"]:
+		if not jobs.get(key) is Array or jobs[key].size() != PEOPLE.size():
+			return false
+		var completed := 0
+		for marks in jobs[key]:
+			if not marks is Array or marks.size() > ROOM_GOAL:
+				return false
+			if not marks.is_empty() and person.day.is_empty():
+				return false
+			for i in marks.size():
+				var value = marks[i]
+				if key == "found":
+					if not value is String or not _valid_target(value):
+						return false
+				else:
+					if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(value):
+						return false
+					if value < 0 or value >= ROOM_GOAL or value != int(value):
+						return false
+					marks[i] = int(value)
+				if marks.find(marks[i]) != i:
+					return false
+			if marks.size() == ROOM_GOAL:
+				completed += 1
+		if completed > (jobs.explored if key == "found" else jobs.cleaned):
+			return false
+	return true
+
+
 func _valid(data: Dictionary) -> bool:
 	if not _integers(data, {"version": 1, "revision": 1e12, "active": PEOPLE.size() - 1}) or data.version != 1:
 		return false
@@ -412,7 +523,11 @@ func _valid(data: Dictionary) -> bool:
 			return false
 		if person.xp != 10 * person.tasks + 5 * person.stays or person.stays * 15 > person.minutes:
 			return false
-		if person.tasks_today > person.tasks or person.stays_today > person.stays:
+		if not _valid_jobs(person):
+			return false
+		var jobs: Dictionary = person.room_jobs
+		var regular_tasks: int = person.tasks - jobs.explored - jobs.cleaned
+		if person.tasks_today > regular_tasks or person.stays_today > person.stays:
 			return false
 		for key in ["mail", "history"]:
 			if not person.get(key) is Array or person[key].size() > LOG_LIMIT:
@@ -420,7 +535,8 @@ func _valid(data: Dictionary) -> bool:
 			for line in person[key]:
 				if not line is String or line.length() > 256:
 					return false
-		expected += TASK_REWARD * person.tasks + STAY_REWARD * person.stays
+		expected += TASK_REWARD * regular_tasks + STAY_REWARD * person.stays
+		expected += DISCOVERY_REWARD * jobs.explored + CLEAN_REWARD * jobs.cleaned
 		balance += person.coins
 	if balance != expected:
 		return false

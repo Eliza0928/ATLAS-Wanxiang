@@ -1,6 +1,30 @@
 Godot Engine https://godotengine.org/license/
 
-ATLAS Residents: the return lamp and scallop cup use the team's pre-generated V2Fun assets.
+ATLAS Residents · 2026-12-14 · Whale passage and room details
+The Residents release integrates the original ATLAS Team canopy, vents, porthole trim,
+hourglass, feeder dial, fish press, humpback whale, eelgrass, drawer pulls, cup and lamp.
+Includes V2Fun-generated assets and adapted Godot materials, the Team pocket satellite,
+and Residents diary illustrations. For local review. Verify account terms before redistribution.
+The shell sound is synthesized at runtime.
+
+CC0 / Poly Haven · https://polyhaven.com/license
+Lambis Shell · Kuutti Siitonen · https://polyhaven.com/a/lambis_shell
+Oak Veneer 01 · Jenelle van Heerden · https://polyhaven.com/a/oak_veneer_01
+Terlenka · colormass and Rico Cilliers · https://polyhaven.com/a/terlenka
+Book Pattern · Rob Tuytel · https://polyhaven.com/a/book_pattern
+CC0 / 3D Assets · https://3dassets.dev/packs/underwater-reef-worlds
+Giant clam 7022, five-arm starfish 7028, tall tube sponge cluster 7017.
+AI-generated pack, using the project's float GLB conversions, with new placement and colours.
+
+ATLAS Residents · 2026-12-14 · Aquarium and illustrated journals
+The aquarium reuses the three reef fish from the Residents game assets.
+Aquascape, swimming shaders, nine diary illustrations and reading interface created in Godot.
+Original model attributions and redistribution conditions below still apply.
+
+ATLAS Residents · 2026-12-14 · Additional interior props
+Tide radio, seawater samples, sea fan, firefly bloom lamp and weather globe.
+V2Fun Pro image-to-3D, fitted and optimized in Blender 5.2, shading and interactions in Godot 4.7.2.
+Local review build. Check the applicable account terms before redistribution.
 
 Retro Kitchen Appliance Pack — Osian3D (OsianOHM)
 https://sketchfab.com/3d-models/retro-kitchen-appliance-pack-2f8c2ba305e44b06afdfdd5abcefef28
@@ -151,3 +175,6 @@ https://3dassets.dev/assets/diving-and-underwater-salvage-specimen-canister-d6e9
 作者 [Andy B](https://sketchfab.com/disgustings) · [Sketchfab 原作](https://sketchfab.com/3d-models/futuristic-mg42-0bad9dda3bea40ebacf65e55483f1b59) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。依据下载 GLB 的 asset.extras。分发时保留作者、来源、许可链接及以下修改说明。
 
 卡面使用项目内 v001 优化模型的渲染图。Rifle 简化描边层；MG42 简化主体并缩小部分玻璃贴图。UI 截取对照图的下半幅。
+
+Station Finish v001 / 万象居所 · 星舱与桂雨
+轨道地板与舱壁模块由团队本地 Blender 工程生成，使用 V2Fun.art 的模型贴图功能生成 PBR 纹理。轨道灯、可颂、青瓷壶、茶杯、叶泉和珠母贝为 V2Fun.art Pro 图生三维模型，由 Blender 优化后接入 Godot。能源灯沿用项目原设计图，另五件以本轮制作的 AI 参考图为输入。保留原项目其他素材的来源与署名。

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "orbit_beacon",
+    "title": "便携能源灯",
+    "runtime": "Godot Project/atlas-glitch/models/orbit_beacon_v001.glb",
+    "runtime_sha256": "9dec9b3810fbcee02c44702ba1c7f279ed3bad00f7f872ec943ef53c6702008f",
+    "triangles": 43998
+  },
+  {
+    "id": "abyss_butter_fold",
+    "title": "深海可颂",
+    "runtime": "Godot Project/atlas-glitch/models/abyss_butter_fold_v001.glb",
+    "runtime_sha256": "3aba3bbbc9c22bfe6727e3c90364215326edf424cae94233d74058fb81138895",
+    "triangles": 43990
+  },
+  {
+    "id": "eden_osmanthus_pot",
+    "title": "桂雨青瓷壶",
+    "runtime": "Godot Project/atlas-glitch/models/eden_osmanthus_pot_v001.glb",
+    "runtime_sha256": "5be7833e694fa3e1a7ebe56f91a433bc30754133b8b72129c0de79b5d1b10269",
+    "triangles": 43996
+  },
+  {
+    "id": "eden_osmanthus_cup",
+    "title": "桂雨茶杯",
+    "runtime": "Godot Project/atlas-glitch/models/eden_osmanthus_cup_v001.glb",
+    "runtime_sha256": "a36f89e3cb355c210794f0f495ef4cce619b69d8ec373ec4b228f8eb3e9e7efd",
+    "triangles": 44000
+  },
+  {
+    "id": "eden_rain_spring",
+    "title": "接雨叶泉",
+    "runtime": "Godot Project/atlas-glitch/models/eden_rain_spring_v001.glb",
+    "runtime_sha256": "de6eb3f98dc134f9efbb4c1602c4115beeac700bdc85037219779736571f3ee3",
+    "triangles": 44000
+  },
+  {
+    "id": "abyss_nacre_valve",
+    "title": "珠母贝单瓣",
+    "runtime": "Godot Project/atlas-glitch/models/abyss_nacre_valve_v001.glb",
+    "runtime_sha256": "d22ccd2302006408d076dd52568e36a02d98bebadfb0a213342c0b7e16e27c7d",
+    "triangles": 44000
+  },
+  {
+    "id": "orbit_floor",
+    "title": "轨道地板模块",
+    "runtime": "Godot Project/atlas-glitch/models/orbit_floor_v001.glb",
+    "runtime_sha256": "c16271ce932d3493c5f5525b38d9187400e221ac28af67c21e47cff0c1bcba7c",
+    "triangles": 5744
+  },
+  {
+    "id": "orbit_wall",
+    "title": "轨道右墙模块",
+    "runtime": "Godot Project/atlas-glitch/models/orbit_wall_v001.glb",
+    "runtime_sha256": "16620a515b0dc62745ac55eb10db8a49c7de2d60eb71c069f1eacdbd4a15e508",
+    "triangles": 10682
+  }
+]

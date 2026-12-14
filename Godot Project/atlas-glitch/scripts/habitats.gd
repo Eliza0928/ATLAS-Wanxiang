@@ -273,6 +273,11 @@ func _ready():
 	garden_market = preload("res://scripts/garden_market.gd").new()
 	garden_market.save_path = market_save_path
 	add_child(garden_market)
+	preload("res://scripts/atlas_abyss_sync.gd").install(self)
+	preload("res://scripts/atlas_eden_sync.gd").install(self)
+	preload("res://scripts/atlas_interior_finish.gd").install(self)
+	preload("res://scripts/station_props.gd").install(self)
+	preload("res://scripts/station_tiles.gd").install(self)
 	switch_to(1)
 	var orbit_fx := Node3D.new()
 	orbit_fx.set_script(load("res://scripts/orbit_fx.gd"))
@@ -397,6 +402,8 @@ func lighting():
 
 func switch_to(index:int):
 	if index < 0 or index >= rooms.size(): return
+	if residents and residents.play and residents.play.moments.visible:
+		residents.play.moments.close()
 	if wrist_terminal != null: wrist_terminal.clear_guide()
 	until = 0.0
 	var previous_world := world
@@ -1070,7 +1077,8 @@ func _physics_process(dt):
 	var closest := camera.position - view.z * along
 	if not replay_view and eye.distance_to(center) < 3.15 and along > 0 and closest.distance_to(center) < .26:
 		if hit.is_empty() or camera.position.distance_to(hit.position) >= along - .12:
-			focus = "Hourglass"
+			if world != 2 or not eden_update.desk_curios.aimed_at_orb(camera.position, -view.z):
+				focus = "Hourglass"
 	if held!="" and world!=2:
 		var target := eye-view.z*1.1+view.x*.39-view.y*.28
 		var block := ray(eye,target)
@@ -1299,6 +1307,10 @@ func setup_abyss_update():
 	abyss_update.host = self
 	abyss_update.save_path = abyss_save_path
 	rooms[0].add_child(abyss_update)
+	preload("res://scripts/atlas_abyss_curios.gd").install(abyss_update)
+	var school = preload("res://scripts/atlas_aquarium_fish.gd").install(abyss_update)
+	if school and (school.count()!=3 or not preload("res://scripts/atlas_aquascape.gd").install(abyss_update)):
+		school.free()
 	abyss_update.get_node("HUD").visible = world == 0
 	var source_environment: WorldEnvironment = abyss_update.get_node("WorldEnvironment")
 	source_environment.set_meta("sea_environment", source_environment.environment)

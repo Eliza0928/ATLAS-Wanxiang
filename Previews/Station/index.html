@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>万象居所 · 星舱与桂雨</title>
+<style>
+:root{color-scheme:dark;--bg:#0b181f;--card:#10252c;--cream:#f0f4ef;--mint:#a3e3d6;--muted:#9db4bb;--line:#284049;--sand:#efcc9d}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1540px;padding:0 clamp(16px,4.2vw,74px);background:var(--bg);font:15px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--cream)}
+button,a{font:inherit;cursor:pointer;color:inherit}button{border:0;background:none;padding:0}a{text-underline-offset:.3em;color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fcbd78;outline-offset:3px}button:disabled{opacity:.4}
+header,.line,nav,.name,.go,.tabs,.below,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line,.below,footer,.go{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--line)}.name{font-size:16px;font-weight:600;letter-spacing:.12em}.name b{color:var(--mint);letter-spacing:.21em}.name svg{width:34px;color:#9ae0cf}
+nav{gap:7px}.tabs{gap:6px}nav button,.tabs button,.flat{background:#142933;border-radius:30px;padding:9px 19px;font-size:14px;color:#c4d3d9}button:hover{color:white;background-color:#25404a}
+[aria-pressed=true],[aria-pressed=true]:hover{background:var(--mint);color:#133338;font-weight:600}
+header a{font-size:14px}h1,h2,p{margin:0}h1{font-size:clamp(27px,2.35vw,37px);font-weight:600;line-height:1.25;letter-spacing:.05em}
+h2{font-size:21px;font-weight:550}.lead{margin:26px 0 20px}.lead p{margin-top:8px;color:#b8cbd0;font-size:15px}.index,small{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+#propLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(232px,21vw,310px);gap:24px;align-items:start}
+#hero{border-radius:18px;background:var(--card);overflow:hidden}
+.heroTitle{padding:15px 22px 16px;gap:8px}.heroTitle b{color:var(--mint);font:600 16px 'Segoe UI'}
+#roomName{color:var(--muted);font-size:14px}#subject{font-weight:600;font-size:20px}.nameText{display:flex;align-items:center;gap:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative;background:#07151b}
+.pic{position:relative;cursor:zoom-in;overflow:hidden;display:block;color:#f6fbff}.pic img{width:100%;height:100%;display:block;object-fit:contain;background:#ebeae6;max-height:55vh;aspect-ratio:1.32}
+.pic:first-child img{background:#0c1d25;object-fit:contain;object-position:center}.pic::after{content:"↗";position:absolute;right:13px;bottom:13px;color:#fff;background:#0b1a21bd;width:29px;line-height:29px;border-radius:50%}.pic:hover::after{background:#0b1a21}
+.cap{position:absolute;z-index:1;left:14px;top:14px;padding:5px 12px;background:#0c1a23df;border-radius:24px;letter-spacing:.04em;color:#eee;font-size:13px}.ref{color:var(--sand)}
+.notes{padding:17px 22px;min-height:102px}.notes p{margin:3px 0 5px;font-size:16px}.notes small{color:#a6c8c7}
+.go button{font:400 21px "Segoe UI";border:1px solid #385861;width:34px;line-height:31px;border-radius:50%}
+.go{gap:10px}.below{margin-top:16px;font-size:14px;color:#afc2c8}.below a,footer a{white-space:nowrap}
+aside{min-width:0}#counts{font-size:13px;color:#97c3be}#filter{font:inherit;font-size:14px;padding:6px 10px;background:#142932;color:#bce0da;border:1px solid var(--line);border-radius:8px}
+#list{margin-top:11px;display:grid;align-content:start;gap:5px;max-height:clamp(430px,63vh,720px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3e666c transparent;padding-right:4px}
+#list button{display:flex;text-align:left;align-items:center;gap:10px;padding:8px;border-radius:10px;min-height:69px;color:#d2e4e7}
+#list img{width:62px;height:51px;border-radius:6px;object-fit:cover}#list b{display:block;font-weight:550;font-size:15px}#list small{font-size:12px;color:#9ab4b7}#list button[aria-current=true]{background:#1c3e44;box-shadow:inset 0 0 0 1px #4f827c;color:#c8ffed}#list span:last-child{color:#92b5b7;font:13px 'Segoe UI';margin-left:auto}
+#cabin{max-width:1200px;margin:0 auto}.stage{position:relative;overflow:hidden;aspect-ratio:1344/816;border-radius:16px;--x:48%;background:var(--card);isolation:isolate}
+.stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.stage #changed{clip-path:inset(0 0 0 var(--x))}
+.stage input{width:100%;margin:0;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;z-index:4}
+.stage:focus-within{outline:3px solid var(--mint)}.stage .bar{position:absolute;top:0;height:100%;width:2px;background:#f6fff9;left:var(--x);z-index:3;box-shadow:0 0 5px #0005}
+.bar i{font:600 23px/45px 'Segoe UI';width:45px;position:absolute;text-align:center;left:1px;top:50%;transform:translate(-50%,-50%);border-radius:50%;color:#103437;background:#ebfffd;box-shadow:0 0 10px #0824285c}
+#finalLabel{left:auto;right:14px;background:#103737eb;color:#aeffea}
+.frame{max-width:min(100%,105vh);margin:0 auto}.caption{margin:14px 0;font-size:15px;color:#bdd3d8}
+#angles{margin:0 0 13px}#angles button{padding:7px 15px}.credit{border-top:1px solid var(--line);padding:18px 0;margin-top:26px;color:#aebfc8;font-size:14px}.credit strong{color:var(--sand)}
+footer{border-top:1px solid var(--line);padding:19px 0 28px;font-size:14px}.space{display:flex;gap:18px;flex-wrap:wrap}
+dialog{border:1px solid #3b6266;color:inherit;border-radius:16px;background:#0b1a21;padding:0;max-width:96vw;max-height:94vh}dialog::backdrop{background:#050f15e8}
+dialog img{display:block;max-height:80vh;max-width:94vw;object-fit:contain}dialog .line{padding:10px 16px}
+[hidden]{display:none!important}
+@media(max-width:970px){body{padding:0 18px}#propLayout{grid-template-columns:1fr;gap:16px}#list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;padding:0}#list button{background:#11242c}#list span:last-child{display:none}.pic img{max-height:none}header a{display:none}.lead{margin:20px 0 14px}.frame{max-width:100%}}
+@media(max-width:620px){body{padding:0 13px}header{padding:17px 0;gap:15px}header nav{width:100%}header nav button{flex:1}.lead p{font-size:14px}.heroTitle,.notes{padding:12px}.notes p{font-size:15px}#subject{font-size:17px}#roomName{display:none}#list{grid-template-columns:1fr 1fr}#list img{width:46px;height:46px}#list b{font-size:13px}#list button{padding:5px;gap:6px;min-height:61px}.pic img{aspect-ratio:auto;height:100%;object-fit:contain}.pic:first-child img{object-fit:contain}.pic{padding-top:32px;background:#1b333a!important;aspect-ratio:1/1.13}.pic .cap{left:0;right:0;top:0;height:32px;border-radius:0;font-size:12px}.pic::after{display:none}.go{gap:6px}.go button{width:31px;line-height:29px}.below{gap:8px}.tabs button,#angles button{padding:6px 11px}.cap{top:8px;left:8px;font-size:11px;padding:4px 8px}#finalLabel{right:8px}.space{gap:10px}.bar i{width:32px;line-height:32px;font-size:17px}.lead{margin:16px 0}.stage{border-radius:8px}}
+#viewer{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:22px;align-items:start}.stage{aspect-ratio:1280/824}.stage img{object-fit:contain}#list{max-height:66vh;margin:0}.below{margin:14px 0}h1{margin-top:9px}#label{font-size:16px;font-weight:550}#blurb{margin:10px 0 24px;color:#b3cacf}aside{padding-top:3px}.lead{display:flex;align-items:end;gap:20px;justify-content:space-between;flex-wrap:wrap}.line button{padding:7px 14px}#oldLabel{background:#08151fcf}.note{padding:16px 0;color:#acc3c8}#choices{margin-bottom:19px}#list button{min-height:63px;padding:5px}#list img{width:73px;height:52px}#list b{font-size:14px}
+@media(max-width:970px){#viewer{display:block}#list{max-height:none}#list img{width:52px}.lead{gap:9px}.below{margin:12px 0}.note{font-size:13px}#choices button{padding:7px 11px}}@media(max-width:620px){#list{gap:7px}#list img{width:43px;height:44px}#list b{font-size:13px}header a{display:block}#choices{margin-bottom:14px}.line button{font-size:13px;padding:6px 11px}#label{font-size:15px}}</style></head><body>
+<header><div class="name"><b>ATLAS</b> 万象居所</div><div class="space"><a href="Cabin.png" target="_blank">地板和舱壁 ↗</a><a href="Objects.png" target="_blank">六件摆件 ↗</a></div></header>
+<main><div class="lead"><div><small>居民版　/　Windows x64</small><h1>星舱与桂雨</h1><p>两边都是游戏实拍。拖动分界线，或用 ← → 切换机位。</p></div><div class="go"><button id="prev" aria-label="上一组">‹</button><small id="page"></small><button id="next" aria-label="下一组">›</button></div></div>
+<div class="tabs" id="choices"></div>
+<div id="viewer">
+<div><div class="stage" id="stage"><img id="old" alt=""><img id="changed" alt=""><span class="cap" id="oldLabel">鲸影回游</span><span class="cap" id="finalLabel">星舱与桂雨</span><div class="bar"><i>↔</i></div><input id="slider" type="range" min="0" max="100" value="42" aria-label="拖动查看原版"></div>
+<div class="below"><b id="label"></b><div class="tabs"><button id="allOld">全看原版</button><button id="split">对照</button><button id="allNew">全看新版</button></div></div>
+<p id="blurb" aria-live="polite"></p>
+</div><aside><div id="list"></div></aside></div>
+<p class="note">六件摆件由 V2Fun 生成。地板和墙板由 Blender 建模，V2Fun 制作 PBR 纹理，Godot 负责灯光和交互。画面在同机位隐藏操作界面拍摄，水滴、蒸汽及窗外景色会随时间变化。</p>
+</main><footer><div class="space"><a href="../../Play.txt">试玩操作 ↗</a><a href="../../README.md">制作与检查 ↗</a></div><span class="space"><a id="linkOld" target="_blank">打开原版大图 ↗</a><a id="linkNew" target="_blank">打开新版大图 ↗</a></span></footer>
+<script>
+const $=s=>document.getElementById(s),all=[["Room","轨道观星站","舱内全景","地板与舱壁换上新模型，保留铜色螺旋线、星图和窗外极光。"],["Deck","轨道观星站","地板与嵌线","一块 1.125 米见方的踏板平铺 64 次。接缝、扣件和防滑槽都有实际几何。"],["Detail","轨道观星站","踏板近景","蓝色珐琅压低反光，沿边保留短灯标。"],["Wall","轨道观星站","右墙与星图","右侧五块高墙板共用一个模型，星图周围降低亮度。"],["Bay","轨道观星站","检修面板","保留原来的唱机、探测器和口袋卫星。"],["Entry","轨道观星站","从舱门看","左侧下墙复用同一块面板，避开上方储物柜与通风扇。"],["05","轨道观星站","便携能源灯","按原有方式拾取。灯罩带竖纹，金属端盖和按钮保持暗色。"],["Tea","云端花园","桂花茶席","青瓷壶、配套杯和接雨叶泉都来自本次生成。"],["01","云端花园","桂花青瓷壶","壶身、提梁和壶盖边线使用同一套陶瓷材质。"],["02","云端花园","配套餐杯","花枝延伸到杯口下方，茶水仍由游戏单独绘制。"],["Pour","云端花园","倒茶","原来的提壶、转向和倾倒动作保留，茶流从新壶嘴进入杯中。"],["08","云端花园","接雨叶泉","水滴沿叶尖落到池面，点击可以看到连续涟漪。"],["04","深海共生舱","可颂","保留原瓷盘与拿铁，新点心带有卷层与烘烤色差。"],["06","深海共生舱","珠母贝","同一个单瓣模型上下各用一次，内侧增加淡粉色珠光。"],["Pearl","深海共生舱","唤醒珍珠","点击后上瓣打开，珍珠升起，底部托架留在原位。"]];
+let idx=0,rows=all;
+function pick(n){
+ idx=(n+rows.length)%rows.length;
+ const [k,room,title,copy]=rows[idx];
+ $('page').textContent=(idx+1)+' / '+rows.length;
+ $('label').textContent=room+'　·　'+title;
+ $('blurb').textContent=copy;
+ $('linkOld').href=$('old').src=k+'_before.png';
+ $('linkNew').href=$('changed').src=k+'.png';
+ $('old').alt='原版 '+title;$('changed').alt='新版 '+title;
+ [...$('list').children].forEach((e,i)=>e.setAttribute('aria-current',String(i===idx)));
+ const el=$('list').children[idx];
+ if(window.innerWidth>970){
+ const diff=el.getBoundingClientRect().top-$('list').getBoundingClientRect().top;
+ if(diff<0||diff+el.offsetHeight>$('list').clientHeight)$('list').scrollTop+=diff-$('list').clientHeight*.44;
+ }
+}
+function filter(group){
+ rows=all.filter(r=>group==='全部'||r[1]===group);
+ [...$('choices').children].forEach(el=>el.setAttribute('aria-pressed',String(el.textContent===group)));
+ $('list').replaceChildren();
+ rows.forEach(([k,room,title],i)=>{
+ const b=document.createElement('button');b.innerHTML='<img alt="" src="'+k+'.png"><div><b>'+title+'</b><small>'+room+'</small></div>';
+ b.onclick=()=>{pick(i);if(window.innerWidth<=970)$('stage').scrollIntoView({block:'center'})};$('list').appendChild(b)
+ });
+ pick(0);
+}
+for(const g of ['全部','轨道观星站','云端花园','深海共生舱']){const b=document.createElement('button');b.textContent=g;b.onclick=()=>filter(g);$('choices').appendChild(b)}
+function split(x){$('slider').value=x;$('stage').style.setProperty('--x',x+'%');$('oldLabel').hidden=x<22;$('finalLabel').hidden=x>76;$('stage').querySelector('.bar').hidden=x===0||x===100}
+$('slider').oninput=e=>split(Number(e.target.value));$('allOld').onclick=()=>split(100);$('allNew').onclick=()=>split(0);$('split').onclick=()=>split(50);
+$('next').onclick=()=>pick(idx+1);$('prev').onclick=()=>pick(idx-1);
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.altKey||e.ctrlKey)return;if(e.key==='ArrowRight')pick(idx+1);if(e.key==='ArrowLeft')pick(idx-1)});
+filter('全部');split(42);
+</script></body></html>

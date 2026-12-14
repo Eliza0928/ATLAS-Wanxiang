@@ -9,6 +9,8 @@ const Activity = preload("res://scripts/atlas_activity.gd")
 const Overlay = preload("res://scripts/atlas_ui.gd")
 const PEOPLE := Ledger.PEOPLE
 
+var play
+var _elapsed := [0.0,0.0,0.0]
 var ledger := Ledger.new()
 var factory := Objects.new()
 var residence := Residence.new()
@@ -55,6 +57,9 @@ func _ready() -> void:
 	if not _error.is_empty():
 		_notice(_error)
 		return
+	play = preload("res://scripts/atlas_room_play.gd").new()
+	add_child(play)
+	play.attach(self)
 	terminal.setup(ledger, factory, residence)
 	terminal.dismissed.connect(_explore)
 	terminal.travel.connect(_travel)
@@ -116,7 +121,9 @@ func _notice(text: String) -> void:
 	_toast_panel.show()
 
 func _refresh() -> void:
+	if play: play.reset_animation()
 	residence.refresh(ledger.items)
+	if play: play.refresh()
 
 func _travel(who: int) -> void:
 	_explore()
@@ -125,6 +132,9 @@ func _travel(who: int) -> void:
 
 func _lock() -> void:
 	if _locked: return
+	if play:
+		play.hide_play()
+		play.reset_animation()
 	_locked = true
 	_previous_mouse = Input.mouse_mode
 	game.room_selector.down = false
@@ -171,15 +181,13 @@ func _open(page: int, id := -1) -> void:
 
 func _update_hud() -> void:
 	_hud.hide()
-	if not _can_open(): return
+	if not _can_open() or play.hud.minimal: return
 	var target := residence.aimed_item()
-	if target > 0:
-		var obj := ledger.find_item(target)
-		_hint.text = "K  查看「%s」  ·  %s 设计" % [obj.title, PEOPLE[obj.author].name]
+	if target > 0: return
 	elif residence.near_desk(): _hint.text = "O  打开造物工作室与交易所"
 	elif residence.near_door(): _hint.text = "K  从这里拜访邻居"
-	elif game.clock - game.room_since < 7.0 or game.expanded_help:
-		_hint.text = "O  造物与邻里     %s    ·    %d 居民金币" % [PEOPLE[ledger.active].name, ledger.profiles[ledger.active].coins]
+	elif game.expanded_help:
+		_hint.text = "左键 触碰    ·    按住清扫    ·    I 寻找目标    ·    Y 近看"
 	else: return
 	_hud.show()
 
@@ -190,11 +198,14 @@ func _process(delta: float) -> void:
 		if _toast_timer <= 0: _toast_panel.hide()
 	if not _error.is_empty(): return
 	if get_tree().paused and not _locked:
+		play.hide_play()
 		_hud.hide()
 		return
 	if not _locked:
 		_native_rewards()
 		_update_hud()
+	if _locked and not play.hud.closeup and not activity: return
+	_elapsed[ledger.active] += delta
 	_seconds[ledger.active] += delta
 	if _seconds[ledger.active] >= 60.0:
 		_seconds[ledger.active] -= 60.0
@@ -203,7 +214,8 @@ func _process(delta: float) -> void:
 		if not error.is_empty(): _notice(error)
 		else:
 			terminal.minute_changed()
-			if ledger.profiles[ledger.active].coins > before: _notice("居住满 15 分钟   +10 金币   +5 成长")
+			if ledger.profiles[ledger.active].coins > before: play.hud.say("居住满 15 分钟   +10 金币   +5 成长",true)
+	if not activity: play.tick(delta,_elapsed[ledger.active],_seconds[ledger.active])
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed: return
